@@ -51,6 +51,37 @@ footer{padding:28px 0;border-top:1px solid var(--line);background:#06131f}.foote
 .intro-skip:hover{border-color:#00b8d9}
 @media(prefers-reduced-motion:reduce){.intro-screen{transition:none}.intro-screen .orbit,.intro-screen .signal,.intro-screen .core,.intro-screen .glint{animation:none!important}}
 
+
+/* Premium cinematic industrial redesign */
+.hero{min-height:700px;display:flex;align-items:center;padding:125px 0 108px;background:radial-gradient(ellipse at 78% 42%,rgba(0,166,199,.19),transparent 34%),linear-gradient(120deg,#071725 0%,#102d45 58%,#081827 100%)}
+.hero:after{content:"";position:absolute;right:-14%;top:2%;width:58vw;height:58vw;border:1px solid rgba(0,166,199,.13);border-radius:50%;box-shadow:0 0 0 55px rgba(0,166,199,.025),0 0 0 110px rgba(0,166,199,.018);pointer-events:none}
+.hero-grid{gap:clamp(35px,6vw,90px)}
+.hero h1{font-size:clamp(54px,7vw,92px);max-width:780px}
+.hero-copy{font-size:clamp(15px,1.3vw,18px);max-width:590px}
+.visual{min-height:510px;padding:25px;border-radius:3px;background:linear-gradient(145deg,rgba(23,59,85,.9),rgba(5,19,31,.96));border-color:rgba(0,166,199,.32);box-shadow:24px 28px 0 rgba(0,166,199,.055),0 40px 100px rgba(0,0,0,.35);transform-style:preserve-3d;transition:transform .25s ease}
+.machine-art{height:300px;position:relative;isolation:isolate;perspective:900px}
+.machine-art:before{content:"";position:absolute;inset:5% -2% 0;background-image:linear-gradient(rgba(0,184,217,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(0,184,217,.12) 1px,transparent 1px);background-size:26px 26px;transform:rotateX(62deg) scale(1.15);transform-origin:center bottom;mask-image:linear-gradient(transparent,#000 35%,transparent)}
+.machine-art:after{content:"";position:absolute;width:250px;height:250px;left:50%;top:48%;transform:translate(-50%,-50%) rotateX(68deg);border:1px solid rgba(0,184,217,.28);border-radius:50%;box-shadow:0 0 0 30px rgba(0,184,217,.025),inset 0 0 28px rgba(0,184,217,.09);animation:radarOrbit 22s linear infinite;pointer-events:none}
+.machine-art svg{position:relative;z-index:1;max-width:390px;filter:drop-shadow(0 24px 22px rgba(0,0,0,.45));animation:machineHover 6s ease-in-out infinite;transform:perspective(850px) rotateY(-8deg) rotateX(4deg)}
+@keyframes machineHover{0%,100%{transform:perspective(850px) translateY(0) rotateY(-8deg) rotateX(4deg)}50%{transform:perspective(850px) translateY(-9px) rotateY(-4deg) rotateX(6deg)}}
+@keyframes radarOrbit{to{transform:translate(-50%,-50%) rotateX(68deg) rotateZ(360deg)}}
+.metric{transition:transform .25s ease,border-color .25s ease,background .25s ease}
+.metric:hover{transform:translateY(-4px);border-color:rgba(0,184,217,.6);background:rgba(0,166,199,.09)}
+.btn{position:relative;overflow:hidden}
+.btn:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 25%,rgba(255,255,255,.22),transparent 75%);transform:translateX(-130%);transition:transform .55s ease}
+.btn:hover:after{transform:translateX(130%)}
+.section{position:relative}
+.section-light{background:linear-gradient(180deg,#f8fafb,#edf3f6)}
+.problem,.feature,.sector{transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}
+.problem:hover{transform:translateY(-5px);box-shadow:0 18px 35px rgba(12,43,63,.08)}
+.feature:hover,.sector:hover{transform:translateY(-6px);border-color:rgba(0,184,217,.55);box-shadow:0 18px 45px rgba(0,0,0,.16)}
+.step h3{transition:color .25s ease}.step:hover h3{color:#078ba8}
+.reveal{transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.visible{transform:translateY(0)}
+@media(max-width:900px){.hero{min-height:0;padding:90px 0 75px}}
+@media(max-width:640px){.hero{padding:78px 0 65px}.hero h1{font-size:48px}.visual{min-height:440px}.machine-art{height:230px}}
+@media(prefers-reduced-motion:reduce){.machine-art:after,.machine-art svg{animation:none!important}.visual,.metric,.problem,.feature,.sector,.btn:after{transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -156,7 +187,7 @@ footer{padding:28px 0;border-top:1px solid var(--line);background:#06131f}.foote
 <p class="hero-copy">MachineGuard AI transforms equipment signals into clear maintenance intelligence — helping industrial teams spot abnormal behaviour earlier, plan interventions, and reduce unexpected downtime.</p>
 <div class="hero-actions"><a class="btn btn-primary" href="#contact">Explore a pilot <span>↗</span></a><a class="btn btn-secondary" href="#platform">Discover the platform <span>↓</span></a></div>
 <div class="proofline"><span><i></i> Condition monitoring</span><span><i></i> Predictive insights</span><span><i></i> Retrofit-ready approach</span></div></div>
-<div class="visual reveal"><div class="visual-head"><span>Equipment health overview</span><span class="live">System concept</span></div>
+<div class="visual reveal"><div class="visual-head"><span>Equipment health overview</span><span class="live">Illustrative interface</span></div>
 <div class="machine-art"><svg viewBox="0 0 440 250" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Industrial motor illustration">
 <defs><linearGradient id="metal" x1="75" y1="30" x2="350" y2="220"><stop stop-color="#7895A9"/><stop offset=".5" stop-color="#294A62"/><stop offset="1" stop-color="#142D45"/></linearGradient><linearGradient id="glow" x1="80" y1="0" x2="350" y2="240"><stop stop-color="#65E4F5"/><stop offset="1" stop-color="#00A6C7"/></linearGradient></defs>
 <path d="M67 188H373" stroke="#45657A" stroke-width="2"/><path d="M103 174V192M324 174V192" stroke="#7994A7" stroke-width="7"/>
@@ -171,9 +202,9 @@ footer{padding:28px 0;border-top:1px solid var(--line);background:#06131f}.foote
 <path d="M205 109V83H258V67" stroke="#00B8D9" stroke-width="1.5" stroke-dasharray="3 4"/><circle cx="258" cy="64" r="4" fill="#65E4F5"/>
 </svg></div>
 <div class="telemetry">
-<div class="metric"><small>Vibration</small><strong>Stable <span>●</span></strong><div class="spark"><svg viewBox="0 0 100 25"><path d="M0 15L10 13 18 16 26 8 34 17 42 12 50 14 58 6 66 15 74 12 82 17 90 9 100 12" stroke="#00B8D9" stroke-width="1.7" fill="none"/></svg></div></div>
+<div class="metric"><small>Vibration</small><strong>Sample <span>●</span></strong><div class="spark"><svg viewBox="0 0 100 25"><path d="M0 15L10 13 18 16 26 8 34 17 42 12 50 14 58 6 66 15 74 12 82 17 90 9 100 12" stroke="#00B8D9" stroke-width="1.7" fill="none"/></svg></div></div>
 <div class="metric"><small>Temperature</small><strong>— <span>°C</span></strong><div class="spark"><svg viewBox="0 0 100 25"><path d="M0 17L12 16 24 14 36 15 48 11 60 13 72 9 84 11 100 7" stroke="#65E4F5" stroke-width="1.7" fill="none"/></svg></div></div>
-<div class="metric"><small>Machine status</small><strong>Monitor <span>↗</span></strong><div class="spark"><svg viewBox="0 0 100 25"><path d="M0 18L15 18 25 12 38 12 48 15 60 8 72 8 84 12 100 5" stroke="#00B8D9" stroke-width="1.7" fill="none"/></svg></div></div>
+<div class="metric"><small>Machine status</small><strong>Demo <span>↗</span></strong><div class="spark"><svg viewBox="0 0 100 25"><path d="M0 18L15 18 25 12 38 12 48 15 60 8 72 8 84 12 100 5" stroke="#00B8D9" stroke-width="1.7" fill="none"/></svg></div></div>
 </div></div>
 </div></section>
 <section class="section section-light" id="about"><div class="wrap">
@@ -217,7 +248,8 @@ menuBtn.addEventListener('click',()=>navLinks.classList.toggle('open'));
 navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
 document.getElementById('year').textContent=new Date().getFullYear();
 const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%3)*85+'ms';observer.observe(el)});
+const stage=document.querySelector('.visual');if(stage&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;stage.style.transform='perspective(1100px) rotateY('+(x*3)+'deg) rotateX('+(-y*3)+'deg)'});stage.addEventListener('pointerleave',()=>stage.style.transform='')}
 document.getElementById('contactForm').addEventListener('submit',e=>{e.preventDefault();const f=e.currentTarget;if(!f.reportValidity())return;document.getElementById('formStatus').textContent='The form is ready. Connect a backend or CRM endpoint to receive enquiries.';});
 </script>
 </body></html>
