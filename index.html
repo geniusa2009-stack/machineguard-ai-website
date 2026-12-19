@@ -3,187 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#081827">
-<meta name="description" content="MachineGuard AI turns machine signals into actionable maintenance intelligence. Detect anomalies earlier, reduce unplanned downtime, and make equipment health visible.">
+<meta name="theme-color" content="#071725">
+<meta name="description" content="MachineGuard AI turns industrial machine signals into predictive maintenance intelligence. Understand equipment health, detect abnormal behaviour and make better maintenance decisions.">
+<meta property="og:title" content="MachineGuard AI — Industrial Intelligence, in Motion">
+<meta property="og:description" content="Turn machine signals into earlier insight and better maintenance decisions.">
 <title>MachineGuard AI — Industrial Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
-:root{--ink:#081827;--navy:#102b43;--navy2:#153b56;--steel:#9fb2c2;--cyan:#00b8d9;--cyan2:#65e4f5;--paper:#f4f8fa;--white:#f7fbff;--muted:#8ba1b2;--line:rgba(159,190,208,.19);--max:1200px}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--ink);color:var(--white);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;line-height:1.55}a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}.wrap{width:min(var(--max),calc(100% - 48px));margin:auto}
-.nav{height:82px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:20;background:rgba(8,24,39,.86);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
-.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:28px}.brand{display:flex;align-items:center;gap:10px;min-width:220px}.brand-symbol{width:42px;height:42px;display:block}.brand-name{font-size:17px;font-weight:760;letter-spacing:-.045em}.brand-name span{color:var(--cyan)}.links{display:flex;gap:30px;color:#b7c7d2;font-size:12px;font-weight:650}.links a:hover{color:white}.nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:4px;padding:12px 18px;font-size:12px;font-weight:750;letter-spacing:.02em;transition:.2s ease}.nav-cta,.btn-primary{background:var(--cyan);color:#041722;border:1px solid var(--cyan)}.nav-cta:hover,.btn-primary:hover{background:var(--cyan2);transform:translateY(-2px)}.btn-secondary{border:1px solid rgba(159,190,208,.34);color:#eaf4f9;background:rgba(255,255,255,.025)}.btn-secondary:hover{border-color:var(--cyan);transform:translateY(-2px)}.menu{display:none;background:none;border:1px solid var(--line);color:white;border-radius:4px;padding:9px}
-.hero{position:relative;overflow:hidden;padding:112px 0 92px;background:radial-gradient(ellipse at 76% 40%,rgba(0,184,217,.13),transparent 35%),linear-gradient(135deg,#0a2032,#081827 65%)}.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(117,174,203,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(117,174,203,.055) 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(to bottom,black,transparent 90%);pointer-events:none}.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:55px;position:relative}.eyebrow{display:flex;align-items:center;gap:11px;color:var(--cyan2);font-size:10px;letter-spacing:.22em;font-weight:800;text-transform:uppercase}.eyebrow:before{content:"";width:28px;height:1px;background:var(--cyan)}h1{font-size:clamp(43px,6.2vw,76px);line-height:.99;letter-spacing:-.065em;margin:24px 0 24px;max-width:720px;font-weight:740}h1 em{font-style:normal;color:var(--cyan)}.hero-copy{font-size:16px;line-height:1.8;color:#a8bdcb;max-width:570px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}.proofline{display:flex;gap:22px;flex-wrap:wrap;margin-top:48px;color:#7992a5;font-size:10px;letter-spacing:.11em;text-transform:uppercase}.proofline span{display:flex;align-items:center;gap:8px}.proofline i{width:5px;height:5px;border-radius:50%;background:var(--cyan);display:inline-block}
-.visual{position:relative;min-height:470px;border:1px solid rgba(159,190,208,.18);border-radius:10px;background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.012));box-shadow:0 35px 90px rgba(0,0,0,.25);padding:28px;overflow:hidden}.visual:before{content:"";position:absolute;width:380px;height:380px;border-radius:50%;background:rgba(0,184,217,.1);filter:blur(65px);right:-110px;top:15px}.visual-head{display:flex;justify-content:space-between;align-items:center;position:relative;color:#9eb4c3;font-size:10px;letter-spacing:.14em;text-transform:uppercase}.live{color:#7fe7ba;display:flex;align-items:center;gap:7px}.live:before{content:"";width:6px;height:6px;border-radius:50%;background:#48d597;box-shadow:0 0 12px #48d597}.machine-art{height:245px;display:grid;place-items:center;position:relative}.machine-art svg{width:100%;max-width:380px;filter:drop-shadow(0 15px 24px rgba(0,0,0,.25))}.telemetry{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;position:relative}.metric{padding:13px 12px;border:1px solid var(--line);background:rgba(4,17,28,.45);border-radius:5px}.metric small{display:block;color:#8099aa;font-size:9px;letter-spacing:.1em;text-transform:uppercase}.metric strong{display:block;font-size:20px;letter-spacing:-.04em;margin-top:4px}.metric strong span{font-size:10px;color:var(--cyan);font-weight:600}.spark{height:25px;margin-top:6px}.spark svg{width:100%;height:100%;overflow:visible}
-.section{padding:100px 0}.section-light{background:var(--paper);color:var(--ink)}.section-dark{background:#0b2032}.section-head{display:flex;justify-content:space-between;align-items:end;gap:35px;margin-bottom:48px}.kicker{color:#078ba8;font-size:10px;letter-spacing:.2em;font-weight:800;text-transform:uppercase}.section-dark .kicker{color:var(--cyan)}h2{font-size:clamp(32px,4vw,48px);line-height:1.05;letter-spacing:-.055em;margin:12px 0 0;font-weight:720}.section-intro{max-width:430px;color:#6c8190;font-size:14px;line-height:1.8}.section-dark .section-intro{color:#93a9b8}
-.problem-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#dce5ea;border:1px solid #dce5ea}.problem{background:var(--paper);padding:28px;min-height:190px}.number{font-size:11px;color:#078ba8;letter-spacing:.12em}.problem h3{font-size:18px;letter-spacing:-.03em;margin:25px 0 9px}.problem p{font-size:12px;color:#718492;line-height:1.75;margin:0}
-.solution-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.feature{padding:26px;border:1px solid var(--line);border-radius:6px;background:linear-gradient(145deg,rgba(255,255,255,.035),rgba(255,255,255,.012));min-height:225px}.feature-icon{width:38px;height:38px;border:1px solid rgba(0,184,217,.38);color:var(--cyan);display:grid;place-items:center;border-radius:5px;font-size:17px}.feature h3{font-size:17px;margin:23px 0 8px;letter-spacing:-.025em}.feature p{color:#91a7b6;font-size:12px;line-height:1.8;margin:0}
-.workflow{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid #d9e3e9;border-bottom:1px solid #d9e3e9}.step{padding:28px 24px 30px 0;position:relative}.step:not(:last-child):after{content:"";position:absolute;right:20px;top:42px;width:24px;height:1px;background:var(--cyan)}.step-no{font-size:10px;color:#078ba8;letter-spacing:.15em}.step h3{font-size:17px;margin:22px 0 9px}.step p{font-size:12px;color:#718492;line-height:1.75;margin:0;max-width:230px}
-.sectors{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.sector{min-height:155px;padding:22px;border:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;background:rgba(255,255,255,.025)}.sector b{font-size:15px}.sector span{color:#839bab;font-size:10px;letter-spacing:.08em;text-transform:uppercase}.sector .sector-mark{font-size:22px;color:var(--cyan)}
-.cta-band{padding:70px 0;background:linear-gradient(105deg,#0b2c43,#0c3a50);border-top:1px solid rgba(0,184,217,.25);border-bottom:1px solid rgba(0,184,217,.25)}.cta-inner{display:flex;justify-content:space-between;align-items:center;gap:30px}.cta-inner h2{max-width:650px;margin:0}.cta-inner p{color:#a5bdcb;font-size:13px;margin:13px 0 0}
-.contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px}.contact-copy p{color:#93a9b8;font-size:13px;line-height:1.8;max-width:370px}.contact-form{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}.field label{font-size:10px;color:#9ab0bf;letter-spacing:.1em;text-transform:uppercase}.field input,.field textarea{background:#0c2438;border:1px solid var(--line);padding:13px;color:white;border-radius:3px;outline:none}.field input:focus,.field textarea:focus{border-color:var(--cyan)}.field textarea{min-height:100px;resize:vertical}.form-note{grid-column:1/-1;color:#7892a4;font-size:10px}.form-status{grid-column:1/-1;color:var(--cyan2);font-size:12px;min-height:18px}
-footer{padding:28px 0;border-top:1px solid var(--line);background:#06131f}.footer-inner{display:flex;justify-content:space-between;gap:20px;align-items:center;color:#71899b;font-size:10px}.footer-links{display:flex;gap:20px}.footer-links a:hover{color:white}
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}.reveal.visible{opacity:1;transform:none}
-@media(max-width:900px){.links{gap:15px}.hero-grid{grid-template-columns:1fr;gap:35px}.visual{max-width:650px}.section-head{display:block}.section-intro{margin-top:18px}.solution-grid{grid-template-columns:repeat(2,1fr)}.sectors{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:640px){.wrap{width:min(var(--max),calc(100% - 32px))}.nav{height:70px}.links{display:none;position:absolute;top:69px;left:0;right:0;padding:20px 24px;background:#081827;border-bottom:1px solid var(--line);flex-direction:column}.links.open{display:flex}.nav-cta{display:none}.menu{display:block}.brand{min-width:0}.hero{padding:78px 0 65px}.hero-grid{gap:30px}h1{font-size:48px}.hero-copy{font-size:14px}.proofline{gap:13px;margin-top:32px}.visual{padding:18px;min-height:420px}.machine-art{height:210px}.metric{padding:10px 8px}.metric strong{font-size:17px}.section{padding:70px 0}.problem-grid,.solution-grid{grid-template-columns:1fr}.problem{min-height:0}.workflow{grid-template-columns:1fr 1fr}.step{padding:22px 15px 22px 0}.step:not(:last-child):after{display:none}.sectors{grid-template-columns:1fr 1fr}.sector{min-height:130px;padding:16px}.cta-inner{display:block}.cta-inner .btn{margin-top:24px}.contact-grid{grid-template-columns:1fr;gap:25px}.contact-form{grid-template-columns:1fr}.field.full,.form-note,.form-status{grid-column:1}.footer-inner{align-items:flex-start;flex-direction:column}.footer-links{flex-wrap:wrap}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*,*:before,*:after{animation:none!important;transition:none!important}}
-
-/* Opening identity animation */
-.intro-screen{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 40%,#173650 0%,#0a1d2e 48%,#06111d 100%);transition:opacity .85s ease,visibility .85s ease}
-.intro-screen:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.18;background-image:linear-gradient(rgba(117,174,203,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(117,174,203,.13) 1px,transparent 1px);background-size:38px 38px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
-.intro-screen.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
-.intro-content{position:relative;width:min(100%,780px);min-height:460px;display:grid;place-content:center;justify-items:center;gap:18px;text-align:center;border:1px solid rgba(154,190,211,.18);border-radius:24px;padding:50px 22px;background:linear-gradient(145deg,rgba(255,255,255,.045),transparent 42%),linear-gradient(180deg,rgba(5,17,29,.18),rgba(3,12,21,.48));box-shadow:0 30px 100px rgba(0,0,0,.38)}
-.intro-content:after{content:"";position:absolute;z-index:-1;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(0,184,217,.15),transparent 68%);filter:blur(12px);left:50%;top:43%;transform:translate(-50%,-50%)}
-.intro-logo{width:min(48vw,280px);min-width:190px;overflow:visible;filter:drop-shadow(0 12px 24px rgba(0,0,0,.28))}
-.intro-wordmark{font-size:clamp(32px,6vw,62px);line-height:1;letter-spacing:-.065em;font-weight:760;color:#f2f7fb}
-.intro-wordmark span{color:#00b8d9}
-.intro-rule{width:min(100%,490px);display:flex;align-items:center;gap:15px;color:#b8c9d5;font-size:10px;letter-spacing:.25em;font-weight:700}
-.intro-rule:before,.intro-rule:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,rgba(0,184,217,.85))}
-.intro-rule:after{transform:rotate(180deg)}
-.intro-caption{color:#7894a8;font-size:10px;letter-spacing:.19em;text-transform:uppercase}
-.intro-screen .orbit{transform-origin:180px 164px;animation:introOrbit 12s linear infinite}
-.intro-screen .signal{stroke-dasharray:190;stroke-dashoffset:190;animation:introSignal 2.7s ease-in-out infinite}
-.intro-screen .core{transform-box:fill-box;transform-origin:center;animation:introCore 2.8s ease-in-out infinite}
-.intro-screen .glint{animation:introGlint 3.2s ease-in-out infinite}
-@keyframes introOrbit{to{transform:rotate(360deg)}}
-@keyframes introSignal{0%,12%{stroke-dashoffset:190;opacity:.35}58%,78%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:-190;opacity:.35}}
-@keyframes introCore{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
-@keyframes introGlint{0%,70%,100%{opacity:.15}82%{opacity:.9}}
-.intro-skip{position:absolute;right:18px;bottom:16px;border:1px solid rgba(143,190,214,.3);border-radius:999px;padding:9px 14px;background:rgba(7,22,35,.65);color:#dceaf2;font-size:11px;cursor:pointer}
-.intro-skip:hover{border-color:#00b8d9}
-@media(prefers-reduced-motion:reduce){.intro-screen{transition:none}.intro-screen .orbit,.intro-screen .signal,.intro-screen .core,.intro-screen .glint{animation:none!important}}
-
-
-/* Premium cinematic industrial redesign */
-.hero{min-height:700px;display:flex;align-items:center;padding:125px 0 108px;background:radial-gradient(ellipse at 78% 42%,rgba(0,166,199,.19),transparent 34%),linear-gradient(120deg,#071725 0%,#102d45 58%,#081827 100%)}
-.hero:after{content:"";position:absolute;right:-14%;top:2%;width:58vw;height:58vw;border:1px solid rgba(0,166,199,.13);border-radius:50%;box-shadow:0 0 0 55px rgba(0,166,199,.025),0 0 0 110px rgba(0,166,199,.018);pointer-events:none}
-.hero-grid{gap:clamp(35px,6vw,90px)}
-.hero h1{font-size:clamp(54px,7vw,92px);max-width:780px}
-.hero-copy{font-size:clamp(15px,1.3vw,18px);max-width:590px}
-.visual{min-height:510px;padding:25px;border-radius:3px;background:linear-gradient(145deg,rgba(23,59,85,.9),rgba(5,19,31,.96));border-color:rgba(0,166,199,.32);box-shadow:24px 28px 0 rgba(0,166,199,.055),0 40px 100px rgba(0,0,0,.35);transform-style:preserve-3d;transition:transform .25s ease}
-.machine-art{height:300px;position:relative;isolation:isolate;perspective:900px}
-.machine-art:before{content:"";position:absolute;inset:5% -2% 0;background-image:linear-gradient(rgba(0,184,217,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(0,184,217,.12) 1px,transparent 1px);background-size:26px 26px;transform:rotateX(62deg) scale(1.15);transform-origin:center bottom;mask-image:linear-gradient(transparent,#000 35%,transparent)}
-.machine-art:after{content:"";position:absolute;width:250px;height:250px;left:50%;top:48%;transform:translate(-50%,-50%) rotateX(68deg);border:1px solid rgba(0,184,217,.28);border-radius:50%;box-shadow:0 0 0 30px rgba(0,184,217,.025),inset 0 0 28px rgba(0,184,217,.09);animation:radarOrbit 22s linear infinite;pointer-events:none}
-.machine-art svg{position:relative;z-index:1;max-width:390px;filter:drop-shadow(0 24px 22px rgba(0,0,0,.45));animation:machineHover 6s ease-in-out infinite;transform:perspective(850px) rotateY(-8deg) rotateX(4deg)}
-@keyframes machineHover{0%,100%{transform:perspective(850px) translateY(0) rotateY(-8deg) rotateX(4deg)}50%{transform:perspective(850px) translateY(-9px) rotateY(-4deg) rotateX(6deg)}}
-@keyframes radarOrbit{to{transform:translate(-50%,-50%) rotateX(68deg) rotateZ(360deg)}}
-.metric{transition:transform .25s ease,border-color .25s ease,background .25s ease}
-.metric:hover{transform:translateY(-4px);border-color:rgba(0,184,217,.6);background:rgba(0,166,199,.09)}
-.btn{position:relative;overflow:hidden}
-.btn:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 25%,rgba(255,255,255,.22),transparent 75%);transform:translateX(-130%);transition:transform .55s ease}
-.btn:hover:after{transform:translateX(130%)}
-.section{position:relative}
-.section-light{background:linear-gradient(180deg,#f8fafb,#edf3f6)}
-.problem,.feature,.sector{transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}
-.problem:hover{transform:translateY(-5px);box-shadow:0 18px 35px rgba(12,43,63,.08)}
-.feature:hover,.sector:hover{transform:translateY(-6px);border-color:rgba(0,184,217,.55);box-shadow:0 18px 45px rgba(0,0,0,.16)}
-.step h3{transition:color .25s ease}.step:hover h3{color:#078ba8}
-.reveal{transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
-.reveal.visible{transform:translateY(0)}
-@media(max-width:900px){.hero{min-height:0;padding:90px 0 75px}}
-@media(max-width:640px){.hero{padding:78px 0 65px}.hero h1{font-size:48px}.visual{min-height:440px}.machine-art{height:230px}}
-@media(prefers-reduced-motion:reduce){.machine-art:after,.machine-art svg{animation:none!important}.visual,.metric,.problem,.feature,.sector,.btn:after{transition:none!important}}
-
-
-/* Editorial industrial experience system */
-:root{--max:1280px}
-body{font-feature-settings:"ss01" on}
-.nav{height:76px;background:rgba(6,19,31,.92);border-bottom-color:rgba(0,166,199,.17)}
-.brand-symbol{width:39px;height:39px}
-.links{font-size:11px;letter-spacing:.04em;text-transform:uppercase}
-.nav-cta{padding:13px 19px;border-radius:2px;text-transform:uppercase;font-size:10px;letter-spacing:.09em}
-.hero{min-height:760px;padding:140px 0 125px;background:radial-gradient(ellipse at 76% 45%,rgba(0,166,199,.17),transparent 31%),linear-gradient(115deg,#071725 0%,#102d45 54%,#081827 100%)}
-.hero:before{background-size:56px 56px;opacity:.65}
-.hero-grid{grid-template-columns:1.04fr .96fr;gap:clamp(42px,6vw,100px)}
-.hero .eyebrow{font-size:10px;letter-spacing:.24em}
-.hero h1{font-size:clamp(58px,7.1vw,98px);line-height:.94;letter-spacing:-.075em;margin:30px 0 26px}
-.hero h1 em{color:#00b8d9}
-.hero-copy{font-size:16px;line-height:1.9;color:#b2c5d1;max-width:560px}
-.hero-actions{margin-top:38px}
-.hero .btn{min-height:49px;padding:0 21px;border-radius:2px;font-size:10px;text-transform:uppercase;letter-spacing:.09em}
-.proofline{margin-top:55px;padding-top:20px;border-top:1px solid rgba(159,190,208,.16);font-size:9px;letter-spacing:.13em}
-.visual{min-height:520px;border-radius:2px;padding:25px;background:linear-gradient(145deg,rgba(20,52,75,.96),rgba(4,17,28,.98));border-color:rgba(0,166,199,.34);box-shadow:22px 24px 0 rgba(0,166,199,.07),0 35px 90px rgba(0,0,0,.35)}
-.visual-head{font-size:9px;letter-spacing:.16em}
-.machine-art{height:300px}
-.machine-art svg{max-width:410px;animation:machineFloat 6.5s ease-in-out infinite}
-@keyframes machineFloat{0%,100%{transform:translateY(0) perspective(850px) rotateY(-7deg)}50%{transform:translateY(-10px) perspective(850px) rotateY(-3deg)}}
-.telemetry{gap:7px}.metric{border-radius:2px;padding:13px 10px}.metric small{font-size:8px;letter-spacing:.13em}.metric strong{font-size:18px}
-.signal-strip{background:#00a6c7;color:#041722;overflow:hidden;border-top:1px solid rgba(255,255,255,.25)}
-.signal-strip-inner{height:58px;display:flex;align-items:center;justify-content:space-between;gap:22px;white-space:nowrap;font-size:9px;letter-spacing:.16em;font-weight:850}
-.signal-strip i{width:5px;height:5px;background:#06243a;transform:rotate(45deg);opacity:.55}
-.intelligence-section{padding:125px 0 135px;background:#eaf1f4;color:#102b43;position:relative;overflow:hidden}
-.intelligence-section:before{content:"MG / INTELLIGENCE";position:absolute;right:-20px;top:30px;font-size:clamp(70px,13vw,180px);font-weight:900;letter-spacing:-.09em;color:rgba(20,45,69,.035);white-space:nowrap;pointer-events:none}
-.intelligence-heading{display:flex;align-items:end;justify-content:space-between;gap:50px;margin-bottom:55px;position:relative}
-.intelligence-heading h2{font-size:clamp(42px,5.3vw,68px);line-height:.98;letter-spacing:-.07em;margin-top:20px}
-.intelligence-heading h2 em{font-style:normal;color:#008eaa}
-.intelligence-heading>p{max-width:390px;color:#657b89;font-size:13px;line-height:1.9;margin:0 0 5px}
-.intelligence-shell{display:grid;grid-template-columns:205px 1fr;min-height:480px;background:#fff;border:1px solid #cbd9e0;box-shadow:0 35px 80px rgba(12,43,63,.13);position:relative}
-.intelligence-sidebar{background:#102b43;color:#dce8ee;padding:25px 18px;display:flex;flex-direction:column}
-.side-brand{font-size:9px;letter-spacing:.13em;font-weight:800;color:#d8edf4;white-space:nowrap}
-.side-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#00b8d9;margin-right:7px;box-shadow:0 0 10px #00b8d9}
-.side-label{font-size:8px;letter-spacing:.18em;color:#6f91a5;margin:42px 0 12px 8px}
-.side-link{padding:12px 10px;color:#9bb1bf;font-size:11px;border-left:2px solid transparent}
-.side-link.active{color:#fff;background:rgba(0,184,217,.12);border-left-color:#00b8d9}
-.side-foot{margin-top:auto;color:#6f91a5;font:8px/1.8 ui-monospace,monospace;letter-spacing:.08em}
-.intelligence-main{padding:32px 36px;background:#f9fbfc}
-.dash-top{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-bottom:22px;border-bottom:1px solid #e0e8ec}
-.dash-overline,.dash-summary small,.chart-title small{display:block;font-size:8px;letter-spacing:.15em;color:#8196a2;font-weight:800}
-.dash-top h3{margin:7px 0 0;font-size:23px;letter-spacing:-.04em;color:#102b43}
-.demo-pill{border:1px solid #b9d6df;padding:7px 9px;color:#087e98;font-size:8px;letter-spacing:.12em;font-weight:800}
-.dash-summary{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:15px;padding:22px 0;border-bottom:1px solid #e0e8ec}
-.dash-summary b{display:block;color:#193b52;font-size:11px;margin-top:7px}
-.sample-status{color:#087e98!important}
-.dash-chart-wrap{padding-top:24px}
-.chart-title{display:flex;align-items:end;justify-content:space-between;gap:12px}
-.chart-title b{display:block;margin-top:5px;color:#102b43;font-size:15px}
-.chart-title>span{font-size:8px;color:#91a2ad;letter-spacing:.1em}
-.chart-tabs{display:flex;gap:5px;margin:19px 0 8px}
-.chart-tab{border:1px solid #d5e0e5;background:white;color:#637b89;padding:8px 13px;font-size:9px;cursor:pointer;transition:.2s}
-.chart-tab:hover,.chart-tab.selected{background:#102b43;border-color:#102b43;color:white}
-.chart-area{height:160px;position:relative;padding-left:48px}
-.chart-area:before{content:"";position:absolute;left:48px;right:0;top:0;bottom:0;background:repeating-linear-gradient(to bottom,transparent 0 51px,#e4ebef 52px 53px)}
-.chart-y{position:absolute;left:0;top:0;bottom:0;display:flex;flex-direction:column;justify-content:space-between;color:#9aabb4;font-size:7px;letter-spacing:.08em}
-.chart-area svg{width:100%;height:135px;position:relative;z-index:1;overflow:visible}
-.chart-area-fill{fill:url(#chartFill);transition:d .35s ease}.chart-line{fill:none;stroke:#00a6c7;stroke-width:3;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1200;stroke-dashoffset:0;animation:chartDraw 1.5s ease both}
-@keyframes chartDraw{from{stroke-dashoffset:1200}to{stroke-dashoffset:0}}
-.chart-x{display:flex;justify-content:space-between;color:#9aabb4;font-size:7px;padding-top:5px}
-.dash-insight{display:flex;align-items:center;gap:13px;margin-top:18px;padding:13px 15px;background:#edf5f7;border-left:3px solid #00a6c7}
-.insight-icon{width:27px;height:27px;display:grid;place-items:center;background:#d5edf2;color:#087e98;border-radius:50%;font-weight:800}
-.dash-insight small{font-size:7px;letter-spacing:.13em;color:#68818e;font-weight:800}
-.dash-insight p{font-size:10px;color:#36566a;margin:4px 0 0;line-height:1.6}
-.section{padding:125px 0}
-.section-light{background:#f5f8fa}
-.section-dark{background:#091c2c}
-.section-head{margin-bottom:55px}
-.section-head h2{font-size:clamp(40px,5vw,62px);letter-spacing:-.065em;line-height:.99}
-.kicker{font-size:9px;letter-spacing:.22em}
-.section-intro{font-size:13px;line-height:1.9}
-.problem-grid{gap:0;background:#d5e0e6;border-color:#d5e0e6}
-.problem{padding:34px;min-height:230px;background:#f5f8fa}
-.problem h3{font-size:20px;margin:34px 0 12px}
-.problem p{font-size:12px;line-height:1.9}
-.solution-grid{gap:12px}
-.feature{padding:30px;min-height:250px;border-radius:2px;background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.012))}
-.feature-icon{width:42px;height:42px;border-radius:2px}
-.feature h3{font-size:18px;margin-top:27px}
-.feature p{font-size:12px;line-height:1.9}
-.workflow{border-color:#d2dfe5}
-.step{padding:32px 26px 34px 0}
-.step h3{font-size:19px;margin:26px 0 11px}
-.step p{font-size:12px;line-height:1.9}
-.sector{border-radius:2px;min-height:180px;padding:26px}
-.sector b{font-size:17px}
-.cta-band{padding:95px 0;background:linear-gradient(105deg,#0c2d45,#0d3d53)}
-.cta-inner h2{font-size:clamp(38px,4.5vw,56px);line-height:1}
-.contact-grid{gap:80px}
-.contact-form{padding:30px;border:1px solid rgba(159,190,208,.17);background:rgba(255,255,255,.025)}
-.field input,.field textarea{border-radius:1px;padding:15px}
-footer{padding:35px 0}
-@media(max-width:900px){.hero{min-height:0;padding:95px 0}.hero-grid{grid-template-columns:1fr}.intelligence-heading{display:block}.intelligence-heading>p{margin-top:22px}.intelligence-shell{grid-template-columns:160px 1fr}.intelligence-main{padding:25px}.section{padding:90px 0}}
-@media(max-width:640px){.hero{padding:78px 0 65px}.hero h1{font-size:clamp(48px,13vw,66px)}.signal-strip-inner{justify-content:flex-start;overflow:hidden;gap:17px;font-size:8px}.signal-strip-inner span:nth-of-type(n+3),.signal-strip-inner i:nth-of-type(n+2){display:none}.intelligence-section{padding:78px 0}.intelligence-heading h2{font-size:44px}.intelligence-shell{grid-template-columns:1fr}.intelligence-sidebar{padding:14px 16px;display:block}.side-label,.side-link,.side-foot{display:none}.side-brand{font-size:8px}.intelligence-main{padding:20px 15px}.dash-summary{grid-template-columns:1fr 1fr}.dash-summary>div:last-child{display:none}.dash-top h3{font-size:20px}.demo-pill{font-size:7px}.chart-area{height:145px}.chart-area svg{height:120px}.section{padding:78px 0}.section-head h2{font-size:43px}.problem{padding:26px;min-height:0}.problem h3{margin-top:24px}.solution-grid{grid-template-columns:1fr}.feature{min-height:0}.workflow{grid-template-columns:1fr 1fr}.step{padding:22px 12px 22px 0}.sectors{grid-template-columns:1fr 1fr}.sector{min-height:145px;padding:18px}.contact-grid{gap:30px}.contact-form{padding:18px}}
-
+:root{--ink:#071725;--navy:#142d45;--navy2:#1b405c;--cyan:#00a6c7;--cyan-bright:#65e4f5;--paper:#edf3f5;--white:#f5f9fb;--muted:#95aab8;--steel:#a9bbc5;--line:rgba(156,190,205,.18);--max:1320px;--ease:cubic-bezier(.2,.75,.25,1)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:82px}body{margin:0;background:var(--ink);color:var(--white);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.5;overflow-x:hidden}body:has(.intro-screen:not(.is-leaving)){overflow:hidden}a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}button{cursor:pointer}::selection{background:var(--cyan);color:#061622}.wrap{width:min(var(--max),calc(100% - 64px));margin:auto}
+.kicker{font-size:10px;letter-spacing:.22em;text-transform:uppercase;font-weight:800;color:var(--cyan)}.mono{font-family:"SFMono-Regular",Consolas,monospace;font-variant-numeric:tabular-nums}
+.nav{height:78px;position:fixed;left:0;right:0;top:0;z-index:100;background:rgba(5,17,28,.72);backdrop-filter:blur(22px);border-bottom:1px solid rgba(145,188,207,.13);transition:background .35s,border-color .35s}.nav.scrolled{background:rgba(5,17,28,.94);border-color:rgba(0,166,199,.25)}.nav-inner{height:100%;display:flex;align-items:center;justify-content:space-between;gap:30px}.brand{display:flex;align-items:center;gap:10px;min-width:210px}.brand-symbol{width:39px;height:39px}.brand-name{font-size:17px;font-weight:780;letter-spacing:-.055em}.brand-name span{color:var(--cyan)}.nav-links{display:flex;gap:30px;align-items:center;color:#b5c7d1;font-size:11px;text-transform:uppercase;letter-spacing:.1em;font-weight:700}.nav-links a{transition:color .2s}.nav-links a:hover{color:var(--cyan-bright)}.nav-action{height:42px;padding:0 17px;display:inline-flex;align-items:center;gap:12px;border:1px solid rgba(101,228,245,.45);font-size:10px;text-transform:uppercase;letter-spacing:.12em;font-weight:800;color:#e9faff;transition:.25s}.nav-action:hover{background:var(--cyan);color:#061722;border-color:var(--cyan)}.menu-btn{display:none;background:none;border:1px solid var(--line);color:white;padding:10px}
+.hero{min-height:100svh;position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;padding:125px 0 70px;background:radial-gradient(ellipse at 72% 48%,rgba(0,166,199,.16),transparent 36%),linear-gradient(115deg,#071725 0%,#0c2539 53%,#06131f 100%)}.hero:before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(123,173,197,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(123,173,197,.055) 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(180deg,#000,transparent 88%)}.hero:after{content:"";position:absolute;z-index:-1;width:68vw;height:68vw;max-width:1000px;max-height:1000px;right:-22%;top:-10%;border:1px solid rgba(0,166,199,.18);border-radius:50%;box-shadow:0 0 0 70px rgba(0,166,199,.025),0 0 0 140px rgba(0,166,199,.015),inset 0 0 100px rgba(0,166,199,.035)}.hero-grid{display:grid;grid-template-columns:.88fr 1.12fr;gap:32px;align-items:center;position:relative;z-index:2}.hero-copy{max-width:610px;position:relative;z-index:5}.eyebrow{display:flex;align-items:center;gap:12px;color:var(--cyan-bright);font-size:10px;letter-spacing:.24em;font-weight:800;text-transform:uppercase}.eyebrow:before{content:"";width:32px;height:1px;background:var(--cyan)}h1{margin:27px 0 25px;font-size:clamp(58px,7vw,104px);line-height:.9;letter-spacing:-.085em;font-weight:760;max-width:660px}h1 .accent{display:block;color:var(--cyan-bright);text-shadow:0 0 48px rgba(0,166,199,.2)}.hero-lead{font-size:16px;line-height:1.85;color:#b1c5d1;max-width:500px}.hero-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:34px}.btn{height:52px;padding:0 22px;display:inline-flex;align-items:center;justify-content:center;gap:18px;border:1px solid transparent;font-size:10px;text-transform:uppercase;letter-spacing:.12em;font-weight:850;transition:transform .25s,background .25s,border .25s}.btn:hover{transform:translateY(-3px)}.btn-primary{background:var(--cyan);color:#031722;border-color:var(--cyan);box-shadow:0 10px 32px rgba(0,166,199,.18)}.btn-primary:hover{background:#65e4f5}.btn-ghost{border-color:rgba(177,205,218,.3);color:#eaf4f8;background:rgba(255,255,255,.025)}.btn-ghost:hover{border-color:var(--cyan)}.hero-foot{display:flex;align-items:center;gap:18px;margin-top:55px;color:#8099a8;font-size:9px;text-transform:uppercase;letter-spacing:.14em}.hero-foot:before{content:"";height:1px;width:38px;background:rgba(0,166,199,.7)}.hero-stage{height:min(690px,76vh);min-height:520px;position:relative;margin-right:-9vw;isolation:isolate}.stage-glow{position:absolute;inset:10% 3% 5% 1%;border-radius:50%;background:radial-gradient(ellipse,rgba(0,166,199,.16),transparent 66%);filter:blur(35px);pointer-events:none}.stage-grid{position:absolute;inset:17% 1% 3%;transform:perspective(900px) rotateX(66deg) scale(1.2);transform-origin:center bottom;background-image:linear-gradient(rgba(0,166,199,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(0,166,199,.18) 1px,transparent 1px);background-size:42px 42px;mask-image:radial-gradient(ellipse,#000 10%,transparent 73%);opacity:.5}.machine-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:2;outline:none}.stage-label{position:absolute;z-index:4;display:flex;align-items:center;gap:9px;color:#c8dce5;font-size:9px;letter-spacing:.12em;text-transform:uppercase;background:rgba(5,19,31,.68);border:1px solid rgba(113,195,216,.26);padding:9px 11px;backdrop-filter:blur(12px);pointer-events:none}.stage-label:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--cyan-bright);box-shadow:0 0 12px var(--cyan)}.label-top{right:10%;top:14%}.label-bottom{left:5%;bottom:16%}.stage-index{position:absolute;right:8%;bottom:7%;font-size:10px;letter-spacing:.2em;color:#7f9aa9;z-index:3}.stage-index b{font-size:30px;color:#dff8fc;letter-spacing:-.06em;margin-right:7px}.scroll-cue{position:absolute;bottom:25px;left:50%;transform:translateX(-50%);z-index:4;display:flex;align-items:center;gap:12px;color:#7e9aaa;font-size:8px;letter-spacing:.2em;text-transform:uppercase}.scroll-cue:after{content:"";width:46px;height:1px;background:linear-gradient(90deg,var(--cyan),transparent)}
+.ticker{height:62px;background:var(--cyan);color:#051a25;display:flex;align-items:center;overflow:hidden}.ticker-track{display:flex;align-items:center;gap:36px;white-space:nowrap;min-width:max-content;animation:marquee 34s linear infinite}.ticker span{font-size:10px;font-weight:900;letter-spacing:.16em;text-transform:uppercase}.ticker i{width:5px;height:5px;background:#0d3449;transform:rotate(45deg)}@keyframes marquee{to{transform:translateX(-50%)}}
+.chapter{padding:140px 0;position:relative;overflow:hidden}.chapter-light{background:#edf3f5;color:#102b43}.chapter-dark{background:#081b2a;color:#eff7fa}.chapter-kicker{display:flex;align-items:center;gap:16px;font:10px/1.2 monospace;letter-spacing:.13em;color:#0789a6}.chapter-kicker:before{content:"";width:35px;height:1px;background:currentColor}.chapter-head{display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:end;margin-bottom:70px}.chapter-head h2{font-size:clamp(44px,6.2vw,82px);line-height:.93;letter-spacing:-.078em;margin:18px 0 0;font-weight:730}.chapter-head h2 em{font-style:normal;color:#008fae}.chapter-head p{max-width:430px;margin:0 0 6px;color:#667f8e;font-size:14px;line-height:1.9}.chapter-dark .chapter-head p{color:#9db2bf}.signal-layout{display:grid;grid-template-columns:.75fr 1.25fr;gap:50px;align-items:center}.signal-stat{padding:38px 0;border-top:1px solid #cbd8de;border-bottom:1px solid #cbd8de}.signal-stat .number{font-size:clamp(60px,8vw,112px);line-height:.9;letter-spacing:-.09em;font-weight:760;color:#102b43}.signal-stat .number span{font-size:.38em;color:#008fae;vertical-align:top;margin-left:5px}.signal-stat p{font-size:13px;line-height:1.8;color:#657d8a;max-width:290px;margin:18px 0 0}.signal-visual{position:relative;background:#0b2336;color:#f3fbff;min-height:350px;padding:28px 30px 22px;overflow:hidden}.signal-visual:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(0,166,199,.11),transparent 45%),repeating-linear-gradient(0deg,transparent 0 43px,rgba(131,185,206,.09) 44px 45px)}.signal-top{position:relative;display:flex;justify-content:space-between;gap:20px;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#91aebe}.signal-top strong{color:#68e4f1;font-weight:800}.wave-label{position:relative;margin-top:42px;font:9px monospace;letter-spacing:.14em;color:#7897a9}.wave{position:relative;height:155px;margin-top:8px}.wave svg{width:100%;height:100%;overflow:visible}.wave-grid{stroke:rgba(170,207,222,.13);stroke-width:1}.wave-line{fill:none;stroke:#4ce0f1;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:1600;stroke-dashoffset:1600;animation:drawWave 3.8s var(--ease) infinite alternate;filter:drop-shadow(0 0 8px rgba(0,166,199,.45))}.wave-line.alt{stroke:#93aebc;stroke-width:1.3;opacity:.5;animation-delay:.25s}@keyframes drawWave{to{stroke-dashoffset:0}}.wave-footer{position:relative;display:flex;justify-content:space-between;color:#6f91a3;font:8px monospace;letter-spacing:.1em}
+.sensor-callout{position:absolute;top:48%;right:14%;display:flex;align-items:center;gap:9px;color:#d6f5f9;font:8px monospace;letter-spacing:.12em}.sensor-callout:before{content:"";height:1px;width:45px;background:var(--cyan)}.sensor-callout:after{content:"";position:absolute;left:-6px;width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 14px var(--cyan)}
+.platform-section{background:#071725;padding:145px 0 150px;position:relative;overflow:hidden}.platform-section:before{content:"MACHINEGUARD / PLATFORM";position:absolute;right:-30px;top:25px;white-space:nowrap;font-size:clamp(70px,13vw,190px);font-weight:900;letter-spacing:-.1em;color:rgba(199,230,241,.025);pointer-events:none}.platform-title{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:58px;position:relative}.platform-title h2{font-size:clamp(44px,6vw,78px);line-height:.92;letter-spacing:-.08em;margin:18px 0 0}.platform-title h2 span{color:var(--cyan-bright)}.platform-title p{max-width:370px;color:#9bb0bd;font-size:13px;line-height:1.9;margin:0 0 5px}.product-frame{position:relative;display:grid;grid-template-columns:220px 1fr;min-height:590px;border:1px solid rgba(137,181,200,.21);background:#eaf1f4;box-shadow:0 40px 110px rgba(0,0,0,.35);color:#14344b}.product-sidebar{background:#102d45;color:#dceaf0;padding:26px 19px;display:flex;flex-direction:column}.product-brand{font-size:9px;letter-spacing:.14em;font-weight:850;padding:0 5px 26px;border-bottom:1px solid rgba(178,213,227,.15)}.product-brand i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--cyan-bright);margin-right:8px;box-shadow:0 0 12px var(--cyan)}.product-nav-label{font:8px monospace;color:#6f8fa2;letter-spacing:.16em;margin:31px 7px 10px}.product-nav{display:flex;align-items:center;gap:10px;padding:12px 11px;color:#9cb5c3;font-size:11px;border-left:2px solid transparent}.product-nav.active{background:rgba(0,166,199,.13);border-color:var(--cyan);color:white}.product-nav .nav-glyph{width:15px;color:#62d8e7}.product-sidebar-foot{margin-top:auto;font:8px/1.8 monospace;color:#6f8fa2;letter-spacing:.08em}.product-main{padding:31px 34px 28px;min-width:0;background:#f5f8fa}.product-top{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-bottom:23px;border-bottom:1px solid #d9e3e8}.asset-label{font:8px monospace;letter-spacing:.17em;color:#7f939e}.product-top h3{font-size:23px;letter-spacing:-.05em;margin:5px 0 0}.demo-tag{border:1px solid #b3d8e0;color:#087e98;padding:8px 10px;font:8px monospace;letter-spacing:.1em;white-space:nowrap}.product-kpis{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:12px;padding:22px 0;border-bottom:1px solid #d9e3e8}.kpi{padding:14px 15px;background:white;border:1px solid #e0e8ec}.kpi small{display:block;color:#8a9ca6;font:8px monospace;letter-spacing:.12em;text-transform:uppercase}.kpi strong{display:block;color:#14344b;font-size:22px;letter-spacing:-.06em;margin-top:7px}.kpi strong span{font-size:10px;color:#078fa7;letter-spacing:0}.kpi em{display:block;margin-top:4px;color:#8a9da7;font-size:8px;font-style:normal}.kpi .good{color:#119879}.product-chart{padding-top:25px}.chart-heading{display:flex;justify-content:space-between;align-items:end;gap:15px}.chart-heading small{display:block;font:8px monospace;letter-spacing:.14em;color:#879aa4}.chart-heading strong{display:block;font-size:15px;margin-top:5px}.chart-legend{font:8px monospace;color:#8296a1}.chart-tabs{display:flex;gap:5px;margin:18px 0 11px}.chart-tab{border:1px solid #d4e0e5;background:white;color:#617987;padding:9px 13px;font:9px monospace;transition:.2s}.chart-tab:hover,.chart-tab.active{background:#102d45;border-color:#102d45;color:white}.chart-window{height:190px;position:relative;padding-left:45px}.chart-window:before{content:"";position:absolute;inset:0 0 0 45px;background:repeating-linear-gradient(0deg,transparent 0 46px,#e3eaee 47px 48px)}.chart-axis{position:absolute;left:0;top:0;bottom:0;display:flex;flex-direction:column;justify-content:space-between;color:#98a9b1;font:7px monospace}.chart-window svg{position:relative;z-index:1;width:100%;height:165px;overflow:visible}.plot-fill{fill:url(#plotFade);transition:d .35s}.plot-line{fill:none;stroke:#00a6c7;stroke-width:2.8;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke;filter:drop-shadow(0 3px 3px rgba(0,166,199,.12));transition:d .45s var(--ease)}.chart-times{display:flex;justify-content:space-between;color:#9aabb4;font:7px monospace;padding-left:45px}.product-insight{display:flex;gap:12px;align-items:center;margin-top:20px;padding:13px 15px;background:#e8f3f5;border-left:3px solid var(--cyan)}.insight-mark{width:29px;height:29px;display:grid;place-items:center;border-radius:50%;background:#d4edf1;color:#087e98;font-weight:900}.product-insight small{display:block;color:#77909c;font:8px monospace;letter-spacing:.13em}.product-insight p{margin:3px 0 0;font-size:10px;color:#35566a;line-height:1.6}
+.machine-experience{padding:140px 0;background:#edf3f5;color:#102b43;position:relative}.machine-experience .chapter-head{margin-bottom:60px}.explorer{display:grid;grid-template-columns:1fr 360px;gap:24px;align-items:stretch}.explorer-stage{min-height:520px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#173d56,#071a2a 67%);border:1px solid #20445b}.explorer-stage canvas{position:absolute;inset:0;width:100%;height:100%}.explorer-caption{position:absolute;left:24px;top:22px;color:#c4d9e3;font:9px monospace;letter-spacing:.16em;text-transform:uppercase}.explorer-caption span{display:block;color:#668a9f;margin-top:6px}.explorer-markers{position:absolute;left:24px;bottom:22px;display:flex;gap:8px;flex-wrap:wrap}.explorer-markers button{padding:9px 12px;background:rgba(7,25,39,.76);border:1px solid rgba(108,188,212,.36);color:#aac2ce;font:9px monospace;letter-spacing:.05em;transition:.2s}.explorer-markers button.active,.explorer-markers button:hover{background:var(--cyan);color:#041723;border-color:var(--cyan)}.explorer-panel{background:#fff;border:1px solid #d7e2e7;padding:27px 25px;display:flex;flex-direction:column}.explorer-panel .kicker{color:#078ca6}.explorer-panel h3{font-size:29px;line-height:1;letter-spacing:-.06em;margin:20px 0 12px}.explorer-panel p{color:#687f8d;font-size:12px;line-height:1.8;margin:0}.sensor-data{margin-top:30px;border-top:1px solid #dbe5e9}.sensor-row{display:flex;justify-content:space-between;gap:15px;padding:14px 0;border-bottom:1px solid #e4ebee;font:9px monospace;color:#8498a2}.sensor-row strong{color:#1c4259;font-size:10px}.sensor-interpretation{margin-top:auto;padding:17px;background:#eef5f7;border-left:3px solid var(--cyan)}.sensor-interpretation small{font:8px monospace;letter-spacing:.13em;color:#7c939e}.sensor-interpretation p{margin-top:6px;color:#36586b}
+.process-section{padding:140px 0 150px;background:#0a2031;position:relative;overflow:hidden}.process-section:before{content:"";position:absolute;left:-25%;bottom:-55%;width:75vw;height:75vw;border:1px solid rgba(0,166,199,.11);border-radius:50%;box-shadow:0 0 0 65px rgba(0,166,199,.02),0 0 0 130px rgba(0,166,199,.015)}.process-heading{position:relative;display:flex;justify-content:space-between;align-items:end;gap:45px;margin-bottom:68px}.process-heading h2{font-size:clamp(44px,6vw,80px);line-height:.93;letter-spacing:-.08em;margin:16px 0 0}.process-heading p{max-width:365px;color:#9db2bf;font-size:13px;line-height:1.9;margin:0 0 5px}.process-steps{position:relative;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(164,201,218,.22);border-bottom:1px solid rgba(164,201,218,.22)}.process-step{padding:29px 27px 35px 0;position:relative;min-height:245px}.process-step:not(:last-child):after{content:"";position:absolute;right:24px;top:54px;width:36px;height:1px;background:var(--cyan)}.process-step .step-index{font:10px monospace;color:var(--cyan-bright);letter-spacing:.16em}.process-step h3{font-size:22px;letter-spacing:-.04em;margin:55px 0 11px}.process-step p{color:#95acba;font-size:12px;line-height:1.85;max-width:230px;margin:0}.process-step .step-arrow{position:absolute;right:22px;bottom:30px;color:#3d7189;font-size:20px}
+.industries{padding:130px 0;background:#edf3f5;color:#102b43}.industry-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#cfdae0;border:1px solid #cfdae0;margin-top:56px}.industry{min-height:235px;padding:25px;background:#edf3f5;display:flex;flex-direction:column;justify-content:space-between;transition:background .35s,color .35s}.industry:hover{background:#102d45;color:#fff}.industry .industry-number{font:10px monospace;color:#0a91aa}.industry .industry-symbol{width:48px;height:48px;border:1px solid #a9c3ce;display:grid;place-items:center;color:#0a91aa;font-size:20px;transition:.3s}.industry:hover .industry-symbol{border-color:var(--cyan);background:rgba(0,166,199,.13)}.industry h3{font-size:19px;letter-spacing:-.035em;margin:0}.industry p{font-size:11px;color:#748a96;margin:7px 0 0;line-height:1.6}.industry:hover p{color:#a6bdc9}
+.final-cta{padding:110px 0;background:#00a6c7;color:#041923;position:relative;overflow:hidden}.final-cta:after{content:"MG";position:absolute;right:-2%;top:-45%;font-size:clamp(240px,38vw,600px);font-weight:950;letter-spacing:-.12em;line-height:1;color:rgba(2,32,46,.08);pointer-events:none}.final-cta-inner{position:relative;z-index:1;display:flex;justify-content:space-between;gap:45px;align-items:end}.final-cta .kicker{color:#064158}.final-cta h2{font-size:clamp(48px,7vw,90px);line-height:.9;letter-spacing:-.09em;margin:18px 0 0;max-width:850px}.final-cta p{font-size:13px;line-height:1.8;max-width:350px;color:#124b5f;margin:22px 0 0}.final-cta .btn{background:#061b28;color:#eaf8fb;border-color:#061b28;white-space:nowrap}.contact{padding:120px 0;background:#071725}.contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:85px}.contact h2{font-size:clamp(44px,5.8vw,74px);line-height:.94;letter-spacing:-.08em;margin:18px 0}.contact-copy p{max-width:380px;color:#9db2bf;font-size:13px;line-height:1.9}.contact-form{padding:30px;border:1px solid rgba(145,189,207,.2);background:rgba(255,255,255,.025);display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}.field label{color:#9bb1bf;font:9px monospace;letter-spacing:.14em;text-transform:uppercase}.field input,.field textarea{width:100%;background:#0b2438;border:1px solid rgba(145,189,207,.2);padding:14px;color:white;border-radius:0;outline:none;transition:border .2s,box-shadow .2s}.field input:focus,.field textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(0,166,199,.1)}.field textarea{min-height:120px;resize:vertical}.contact-form .btn{justify-self:start}.form-note,.form-status{grid-column:1/-1;color:#7793a3;font-size:10px;line-height:1.6}.form-status{color:var(--cyan-bright);min-height:18px}footer{padding:28px 0;border-top:1px solid rgba(145,189,207,.14);background:#04101a;color:#7891a1;font-size:10px}.footer-inner{display:flex;justify-content:space-between;gap:20px;align-items:center}.footer-links{display:flex;gap:24px}.footer-links a:hover{color:white}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .85s var(--ease),transform .85s var(--ease)}.reveal.visible{opacity:1;transform:none}
+@media(max-width:1000px){.hero-grid{grid-template-columns:1fr}.hero-stage{height:540px;margin:10px -2vw 0}.hero-copy{max-width:740px}.explorer{grid-template-columns:1fr 320px}.chapter-head{gap:30px}.product-frame{grid-template-columns:180px 1fr}.product-main{padding:25px 23px}.industry-grid{grid-template-columns:repeat(2,1fr)}.contact-grid{gap:45px}}
+@media(max-width:700px){.wrap{width:calc(100% - 36px)}.nav{height:68px}.brand{min-width:0}.brand-symbol{width:34px;height:34px}.brand-name{font-size:15px}.nav-action{display:none}.menu-btn{display:block}.nav-links{display:none;position:absolute;left:0;right:0;top:67px;padding:22px 22px 25px;background:#071725;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:22px}.nav-links.open{display:flex}.hero{min-height:auto;padding:112px 0 55px}.hero h1{font-size:clamp(52px,14vw,76px)}.hero-lead{font-size:14px}.hero-foot{margin-top:36px;font-size:8px}.hero-stage{height:390px;min-height:0;margin:10px -18px 0}.stage-label{font-size:7px;padding:7px}.label-top{right:5%;top:10%}.label-bottom{left:4%;bottom:10%}.stage-index{right:5%;bottom:3%}.scroll-cue{display:none}.ticker{height:48px}.ticker span{font-size:8px}.chapter,.platform-section,.machine-experience,.process-section,.industries{padding:82px 0}.chapter-head{grid-template-columns:1fr;gap:22px;margin-bottom:40px}.chapter-head h2{font-size:clamp(43px,12vw,61px)}.chapter-head p{font-size:12px}.signal-layout{grid-template-columns:1fr;gap:28px}.signal-stat{padding:24px 0}.signal-stat .number{font-size:76px}.signal-visual{min-height:300px;padding:21px}.wave{height:120px}.wave-label{margin-top:27px}.platform-title{display:block;margin-bottom:35px}.platform-title h2{font-size:clamp(43px,12vw,63px)}.platform-title p{margin-top:22px}.product-frame{grid-template-columns:1fr;min-height:0}.product-sidebar{padding:14px 15px;display:block}.product-brand{padding:0;border:0}.product-nav-label,.product-nav,.product-sidebar-foot{display:none}.product-main{padding:19px 14px}.product-top h3{font-size:19px}.product-kpis{gap:6px;padding:14px 0}.kpi{padding:10px 8px}.kpi strong{font-size:17px}.kpi small{font-size:7px}.chart-window{height:155px}.chart-window svg{height:135px}.product-insight{margin-top:12px}.explorer{grid-template-columns:1fr;gap:12px}.explorer-stage{min-height:365px}.explorer-panel{padding:22px;min-height:360px}.explorer-panel h3{font-size:26px}.process-heading{display:block;margin-bottom:42px}.process-heading h2{font-size:clamp(43px,12vw,62px)}.process-heading p{margin-top:22px}.process-steps{grid-template-columns:1fr 1fr}.process-step{min-height:205px;padding:20px 14px 28px 0}.process-step h3{font-size:19px;margin:38px 0 9px}.process-step p{font-size:11px}.process-step:after{display:none}.industry-grid{grid-template-columns:1fr 1fr;margin-top:36px}.industry{min-height:185px;padding:17px}.industry h3{font-size:16px}.industry p{font-size:10px}.industry .industry-symbol{width:40px;height:40px}.final-cta{padding:80px 0}.final-cta-inner{display:block}.final-cta h2{font-size:clamp(49px,13vw,70px)}.final-cta p{margin-top:18px}.final-cta .btn{margin-top:28px}.contact{padding:82px 0}.contact-grid{grid-template-columns:1fr;gap:28px}.contact h2{font-size:52px}.contact-form{grid-template-columns:1fr;padding:19px}.field.full,.form-note,.form-status{grid-column:1}.footer-inner{align-items:flex-start;flex-direction:column}.footer-links{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-
 <div class="intro-screen" id="introScreen" aria-label="MachineGuard AI opening animation">
   <div class="intro-content">
     <svg class="intro-logo" viewBox="0 0 360 328" role="img" aria-label="MachineGuard AI animated symbol" xmlns="http://www.w3.org/2000/svg">
@@ -205,7 +52,8 @@ footer{padding:35px 0}
   </div>
   <button class="intro-skip" id="introSkip" type="button">Skip intro ↗</button>
 </div>
-<nav class="nav"><div class="wrap nav-inner">
+
+<nav class="nav" id="siteNav"><div class="wrap nav-inner">
 <a class="brand" href="#top" aria-label="MachineGuard AI home"><svg class="brand-symbol" viewBox="0 0 360 328"
            role="img" aria-labelledby="logoTitle logoDesc"
            xmlns="http://www.w3.org/2000/svg">
@@ -276,104 +124,222 @@ footer{padding:35px 0}
         <path class="glint" d="M105 103 L151 153" stroke="#fff"
               stroke-width="3" stroke-linecap="round" opacity=".2"/>
       </svg><span class="brand-name">MachineGuard <span>AI</span></span></a>
-<div class="links" id="navLinks"><a href="#intelligence">Product</a><a href="#platform">Platform</a><a href="#how-it-works">How it works</a><a href="#industries">Industries</a><a href="#about">About</a></div>
-<a class="nav-cta" href="#contact">Talk to our team <span>↗</span></a><button class="menu" id="menuBtn" aria-label="Toggle navigation">☰</button>
+<div class="nav-links" id="navLinks"><a href="#signals">Signals</a><a href="#platform">Platform</a><a href="#machine">Digital twin</a><a href="#industries">Industries</a></div>
+<a class="nav-action" href="#contact">Talk to the team <span>↗</span></a>
+<button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
 </div></nav>
 <main id="top">
-<section class="hero"><div class="wrap hero-grid">
-<div class="reveal"><div class="eyebrow">Industrial equipment intelligence</div><h1>Know your machines.<br><em>Before they fail.</em></h1>
-<p class="hero-copy">MachineGuard AI transforms equipment signals into clear maintenance intelligence — helping industrial teams spot abnormal behaviour earlier, plan interventions, and reduce unexpected downtime.</p>
-<div class="hero-actions"><a class="btn btn-primary" href="#contact">Explore a pilot <span>↗</span></a><a class="btn btn-secondary" href="#platform">Discover the platform <span>↓</span></a></div>
-<div class="proofline"><span><i></i> Condition monitoring</span><span><i></i> Predictive insights</span><span><i></i> Retrofit-ready approach</span></div></div>
-<div class="visual reveal"><div class="visual-head"><span>Equipment health overview</span><span class="live">Illustrative interface</span></div>
-<div class="machine-art"><svg viewBox="0 0 440 250" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Industrial motor illustration">
-<defs><linearGradient id="metal" x1="75" y1="30" x2="350" y2="220"><stop stop-color="#7895A9"/><stop offset=".5" stop-color="#294A62"/><stop offset="1" stop-color="#142D45"/></linearGradient><linearGradient id="glow" x1="80" y1="0" x2="350" y2="240"><stop stop-color="#65E4F5"/><stop offset="1" stop-color="#00A6C7"/></linearGradient></defs>
-<path d="M67 188H373" stroke="#45657A" stroke-width="2"/><path d="M103 174V192M324 174V192" stroke="#7994A7" stroke-width="7"/>
-<rect x="86" y="76" width="246" height="99" rx="17" fill="url(#metal)" stroke="#7895A9" stroke-opacity=".65"/>
-<path d="M113 82V169M132 82V169M151 82V169M170 82V169M189 82V169M208 82V169" stroke="#9FB2C2" stroke-opacity=".36" stroke-width="5"/>
-<path d="M86 106H67V147H86M332 106H350V147H332" stroke="#9FB2C2" stroke-width="8"/>
-<circle cx="332" cy="125" r="38" fill="#102B43" stroke="#8BA8BA" stroke-width="8"/><circle cx="332" cy="125" r="22" fill="#173B55" stroke="#00B8D9" stroke-width="2"/><circle cx="332" cy="125" r="7" fill="#65E4F5"/>
-<path d="M90 76L110 48H300L326 76" stroke="#8EA8B9" stroke-width="6" stroke-linejoin="round"/><rect x="175" y="30" width="70" height="22" rx="4" fill="#173B55" stroke="#65E4F5" stroke-opacity=".7"/>
-<path d="M190 30V20H230V30" stroke="#65E4F5" stroke-opacity=".7" stroke-width="2"/>
-<path d="M102 206H310" stroke="url(#glow)" stroke-width="2" stroke-dasharray="4 8" opacity=".8"/>
-<circle cx="205" cy="125" r="6" fill="#65E4F5"/><circle cx="205" cy="125" r="16" stroke="#00B8D9" stroke-opacity=".45"/>
-<path d="M205 109V83H258V67" stroke="#00B8D9" stroke-width="1.5" stroke-dasharray="3 4"/><circle cx="258" cy="64" r="4" fill="#65E4F5"/>
-</svg></div>
-<div class="telemetry">
-<div class="metric"><small>Vibration</small><strong>Sample <span>●</span></strong><div class="spark"><svg viewBox="0 0 100 25"><path d="M0 15L10 13 18 16 26 8 34 17 42 12 50 14 58 6 66 15 74 12 82 17 90 9 100 12" stroke="#00B8D9" stroke-width="1.7" fill="none"/></svg></div></div>
-<div class="metric"><small>Temperature</small><strong>— <span>°C</span></strong><div class="spark"><svg viewBox="0 0 100 25"><path d="M0 17L12 16 24 14 36 15 48 11 60 13 72 9 84 11 100 7" stroke="#65E4F5" stroke-width="1.7" fill="none"/></svg></div></div>
-<div class="metric"><small>Machine status</small><strong>Demo <span>↗</span></strong><div class="spark"><svg viewBox="0 0 100 25"><path d="M0 18L15 18 25 12 38 12 48 15 60 8 72 8 84 12 100 5" stroke="#00B8D9" stroke-width="1.7" fill="none"/></svg></div></div>
-</div></div>
-</div></section>
-<div class="signal-strip" aria-label="MachineGuard capabilities"><div class="wrap signal-strip-inner"><span>INDUSTRIAL INTELLIGENCE</span><i></i><span>CONDITION MONITORING</span><i></i><span>ANOMALY DETECTION</span><i></i><span>MAINTENANCE INSIGHT</span></div></div>
-<section class="intelligence-section" id="intelligence"><div class="wrap">
-<div class="intelligence-heading reveal"><div><div class="kicker">Inside the intelligence</div><h2>See the signal.<br><em>Understand the change.</em></h2></div><p>One connected view — from equipment signals to a clearer maintenance conversation. The interface below is an illustrative product concept, not live equipment data.</p></div>
-<div class="intelligence-shell reveal">
-<div class="intelligence-sidebar"><div class="side-brand"><span class="side-dot"></span> MACHINEGUARD / CONCEPT</div><div class="side-label">WORKSPACE</div><div class="side-link active">◫ &nbsp; Overview</div><div class="side-link">⌁ &nbsp; Equipment</div><div class="side-link">◉ &nbsp; Signals</div><div class="side-link">⚑ &nbsp; Alerts</div><div class="side-foot">ILLUSTRATIVE UI<br>DEMO ENVIRONMENT</div></div>
-<div class="intelligence-main"><div class="dash-top"><div><span class="dash-overline">ASSET MONITORING / 001</span><h3>Equipment overview</h3></div><span class="demo-pill">CONCEPT PREVIEW</span></div>
-<div class="dash-summary"><div><small>ASSET</small><b>Industrial motor / M-01</b></div><div><small>MONITORING MODE</small><b>Multi-signal</b></div><div><small>DATA STATUS</small><b class="sample-status">Sample view</b></div></div>
-<div class="dash-chart-wrap"><div class="chart-title"><div><small>SELECTED SIGNAL</small><b id="signalTitle">Vibration trend</b></div><span>ILLUSTRATIVE SERIES</span></div>
-<div class="chart-tabs" role="group" aria-label="Select illustrative signal"><button class="chart-tab selected" data-signal="vibration" type="button">Vibration</button><button class="chart-tab" data-signal="temperature" type="button">Temperature</button><button class="chart-tab" data-signal="condition" type="button">Condition</button></div>
-<div class="chart-area"><div class="chart-y"><span>HIGH</span><span>NORMAL</span><span>LOW</span></div><svg id="signalChart" viewBox="0 0 620 170" preserveAspectRatio="none" role="img" aria-label="Illustrative equipment signal chart"><defs><linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#00A6C7" stop-opacity=".25"/><stop offset="1" stop-color="#00A6C7" stop-opacity="0"/></linearGradient></defs><path class="chart-area-fill" d="M0 112 C40 106 55 110 85 91 S135 102 165 83 S215 98 245 74 S300 85 330 69 S380 82 410 58 S460 72 490 52 S550 60 620 34 L620 170 L0 170Z"/><path class="chart-line" d="M0 112 C40 106 55 110 85 91 S135 102 165 83 S215 98 245 74 S300 85 330 69 S380 82 410 58 S460 72 490 52 S550 60 620 34"/></svg><div class="chart-x"><span>01</span><span>02</span><span>03</span><span>04</span><span>05</span><span>06</span><span>07</span></div></div>
-<div class="dash-insight"><span class="insight-icon">↗</span><div><small>WHY THIS VIEW MATTERS</small><p id="signalInsight">Track vibration behaviour over time to help identify deviations that may warrant inspection.</p></div></div>
+<section class="hero">
+<div class="wrap hero-grid">
+<div class="hero-copy reveal">
+<div class="eyebrow">Industrial intelligence, in motion</div>
+<h1>See what your machines <span class="accent">can't say.</span></h1>
+<p class="hero-lead">MachineGuard AI turns equipment signals into earlier insight — helping industrial teams understand machine health, investigate abnormal behaviour and make maintenance decisions with greater confidence.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="#platform">Explore the intelligence <span>↗</span></a><a class="btn btn-ghost" href="#machine">Meet the machine <span>↓</span></a></div>
+<div class="hero-foot">Predictive maintenance / Condition intelligence / Built for industry</div>
 </div>
-</div></div></div>
+<div class="hero-stage reveal" aria-label="Interactive three-dimensional industrial motor and pump model">
+<div class="stage-glow"></div><div class="stage-grid"></div>
+<canvas class="machine-canvas" id="heroMachine" aria-label="Interactive 3D industrial motor model"></canvas>
+<div class="stage-label label-top">Sensor network · active simulation</div><div class="stage-label label-bottom">Rotating equipment / asset MG-042</div>
+<div class="stage-index mono"><b>01</b> / 04 &nbsp; MACHINE VIEW</div>
+</div>
+</div>
+<div class="scroll-cue">Scroll to read the machine</div>
 </section>
-<section class="section section-light" id="about"><div class="wrap">
-<div class="section-head reveal"><div><div class="kicker">The challenge</div><h2>Unplanned downtime<br>shouldn't be a surprise.</h2></div><p class="section-intro">Many maintenance decisions still rely on periodic checks or reacting after a machine behaves differently. Important signals can be missed between inspections.</p></div>
-<div class="problem-grid reveal"><article class="problem"><span class="number">01 / REACTIVE MAINTENANCE</span><h3>Problems found too late</h3><p>Teams often discover equipment issues after performance has already deteriorated or production has been disrupted.</p></article><article class="problem"><span class="number">02 / FRAGMENTED SIGNALS</span><h3>Data without context</h3><p>Machine readings are difficult to turn into a consistent view of equipment condition and changing behaviour.</p></article><article class="problem"><span class="number">03 / GENERIC THRESHOLDS</span><h3>One limit doesn't fit all</h3><p>Different machines have different operating patterns. Generic thresholds can miss meaningful changes or create noise.</p></article></div>
-</div></section>
-<section class="section section-dark" id="platform"><div class="wrap">
-<div class="section-head reveal"><div><div class="kicker">The MachineGuard approach</div><h2>From raw signals<br>to confident action.</h2></div><p class="section-intro">A connected monitoring approach designed to make equipment behaviour easier to understand — from sensing and data processing to useful alerts.</p></div>
-<div class="solution-grid reveal">
-<article class="feature"><div class="feature-icon">⌁</div><h3>Continuous sensing</h3><p>Capture relevant equipment signals such as vibration and temperature through sensor units designed for industrial monitoring.</p></article>
-<article class="feature"><div class="feature-icon">◌</div><h3>Machine-specific baselines</h3><p>Build a picture of normal operating behaviour and track meaningful deviations over time, rather than relying only on fixed generic limits.</p></article>
-<article class="feature"><div class="feature-icon">⌘</div><h3>AI anomaly detection</h3><p>Analyse incoming data to identify unusual patterns that may deserve investigation by the maintenance team.</p></article>
-<article class="feature"><div class="feature-icon">▤</div><h3>Clear monitoring dashboard</h3><p>Bring equipment status, signal history and alerts together in a focused view for operators and maintenance managers.</p></article>
-<article class="feature"><div class="feature-icon">◎</div><h3>Actionable alerts</h3><p>Highlight what changed and which measured signals contributed, helping teams decide what to inspect next.</p></article>
-<article class="feature"><div class="feature-icon">↔</div><h3>Connected when needed</h3><p>Support a practical deployment approach with local processing options and data synchronisation when connectivity is available.</p></article>
-</div></div></section>
-<section class="section section-light" id="how-it-works"><div class="wrap">
-<div class="section-head reveal"><div><div class="kicker">How it works</div><h2>A practical path to<br>equipment visibility.</h2></div><p class="section-intro">Start with the machines that matter most, establish their operating patterns, then use the resulting insight to guide maintenance priorities.</p></div>
-<div class="workflow reveal"><article class="step"><span class="step-no">STEP 01</span><h3>Connect</h3><p>Choose priority equipment and install the appropriate sensing units.</p></article><article class="step"><span class="step-no">STEP 02</span><h3>Learn</h3><p>Collect operating data and establish a baseline for each machine.</p></article><article class="step"><span class="step-no">STEP 03</span><h3>Detect</h3><p>Identify unusual behaviour and surface changes that need attention.</p></article><article class="step"><span class="step-no">STEP 04</span><h3>Act</h3><p>Review alerts, investigate equipment and plan maintenance action.</p></article></div>
-</div></section>
-<section class="section section-dark" id="industries"><div class="wrap">
-<div class="section-head reveal"><div><div class="kicker">Where it can help</div><h2>Built around real<br>industrial environments.</h2></div><p class="section-intro">The monitoring concept is relevant wherever equipment condition affects production continuity, service reliability or operating cost.</p></div>
-<div class="sectors reveal"><div class="sector"><span class="sector-mark">◈</span><b>Food & beverage</b><span>Production equipment</span></div><div class="sector"><span class="sector-mark">▥</span><b>Textiles</b><span>Motors & rotating assets</span></div><div class="sector"><span class="sector-mark">⬡</span><b>Plastics</b><span>Processing machinery</span></div><div class="sector"><span class="sector-mark">≈</span><b>Water & utilities</b><span>Pumps & stations</span></div></div>
-</div></section>
-<section class="cta-band"><div class="wrap cta-inner reveal"><div><div class="kicker">Start with a focused pilot</div><h2>Make your critical machines easier to understand.</h2><p>Explore a pilot around a small group of priority assets and the signals that matter to your team.</p></div><a class="btn btn-primary" href="#contact">Discuss a pilot <span>↗</span></a></div></section>
-<section class="section section-dark" id="contact"><div class="wrap contact-grid">
-<div class="contact-copy reveal"><div class="kicker">Contact</div><h2>Let's talk about<br>your equipment.</h2><p>Tell us about your operating environment and the machines you want to monitor. We can use that context to shape a relevant pilot discussion.</p></div>
-<form class="contact-form reveal" id="contactForm"><div class="field"><label for="name">Name</label><input id="name" name="name" required placeholder="Your name"></div><div class="field"><label for="company">Company</label><input id="company" name="company" placeholder="Company name"></div><div class="field"><label for="email">Work email</label><input id="email" name="email" type="email" required placeholder="name@company.com"></div><div class="field"><label for="equipment">Equipment type</label><input id="equipment" name="equipment" placeholder="e.g. motors, pumps"></div><div class="field full"><label for="message">What would you like to monitor?</label><textarea id="message" name="message" placeholder="Share a little about your equipment and maintenance challenge."></textarea></div><button class="btn btn-primary" type="submit">Prepare enquiry <span>↗</span></button><div class="form-note">Prototype contact form — connect an email or CRM endpoint before publishing.</div><div class="form-status" id="formStatus" aria-live="polite"></div></form>
+<div class="ticker" aria-hidden="true"><div class="ticker-track"><span>Listen to the signal</span><i></i><span>Understand the change</span><i></i><span>Act before disruption</span><i></i><span>Industrial intelligence</span><i></i><span>Listen to the signal</span><i></i><span>Understand the change</span><i></i><span>Act before disruption</span><i></i><span>Industrial intelligence</span><i></i></div></div>
+<section class="chapter chapter-light" id="signals">
+<div class="wrap">
+<div class="chapter-head reveal"><div><div class="chapter-kicker">01 / The signals</div><h2>Every machine<br>leaves a <em>trace.</em></h2></div><p>Temperature, vibration and operating behaviour reveal what is happening beneath the surface. MachineGuard is designed to bring those signals together in a clearer picture of equipment condition.</p></div>
+<div class="signal-layout">
+<div class="signal-stat reveal"><div class="number">03<span>CORE SIGNALS</span></div><p>Start with the physical indicators that help teams notice changes in how critical equipment behaves.</p></div>
+<div class="signal-visual reveal"><div class="signal-top"><span>Signal stream / illustrative</span><strong>● SIMULATED DATA</strong></div><div class="wave-label">VIBRATION · TIME DOMAIN</div><div class="wave"><svg viewBox="0 0 800 160" preserveAspectRatio="none"><g class="wave-grid"><path d="M0 20H800M0 60H800M0 100H800M0 140H800"/></g><path class="wave-line alt" d="M0 82 C25 78 35 85 50 82 S78 73 91 82 S111 89 125 82 S150 75 166 82 S190 91 208 82 S232 68 250 82 S278 97 291 82 S318 70 333 82 S359 88 374 82 S399 76 416 82 S441 93 458 82 S484 69 500 82 S525 90 541 82 S568 73 583 82 S607 93 625 82 S649 67 666 82 S690 89 708 82 S735 76 750 82 S780 88 800 82"/><path class="wave-line" d="M0 83 C25 80 35 86 50 82 S78 75 91 83 S111 94 125 82 S150 72 166 82 S190 103 208 82 S232 52 250 82 S278 117 291 82 S318 55 333 82 S359 91 374 82 S399 77 416 82 S441 120 458 82 S484 41 500 82 S525 101 541 82 S568 70 583 82 S607 109 625 82 S649 47 666 82 S690 96 708 82 S735 76 750 82 S780 91 800 82"/></svg><span class="sensor-callout">SENSOR 02 / AXIAL</span></div><div class="wave-footer"><span>00:00.0</span><span>12.5 HZ</span><span>25.0 HZ</span><span>37.5 HZ</span><span>50.0 HZ</span></div></div>
+</div>
+</div>
+</section>
+<section class="platform-section" id="platform">
+<div class="wrap">
+<div class="platform-title reveal"><div><div class="kicker">02 / The intelligence</div><h2>From raw data<br>to <span>clear decisions.</span></h2></div><p>A product concept for bringing equipment signals, condition trends and maintenance context into one focused monitoring experience.</p></div>
+<div class="product-frame reveal">
+<aside class="product-sidebar"><div class="product-brand"><i></i>MACHINEGUARD / MONITOR</div><div class="product-nav-label">WORKSPACE</div><div class="product-nav active"><span class="nav-glyph">◫</span> Overview</div><div class="product-nav"><span class="nav-glyph">⌁</span> Signals</div><div class="product-nav"><span class="nav-glyph">◎</span> Asset health</div><div class="product-nav"><span class="nav-glyph">⌖</span> Anomalies</div><div class="product-nav"><span class="nav-glyph">◷</span> History</div><div class="product-sidebar-foot">ENVIRONMENT: DEMO<br>ASSET: MG-042<br>MODE: SIMULATED</div></aside>
+<div class="product-main">
+<div class="product-top"><div><div class="asset-label">ASSET / MG-042 / ROTATING EQUIPMENT</div><h3>Equipment health overview</h3></div><div class="demo-tag">DEMO ENVIRONMENT · NOT LIVE</div></div>
+<div class="product-kpis"><div class="kpi"><small>Condition index</small><strong id="conditionKpi">92 <span>/ 100</span></strong><em class="good" id="conditionState">● Within expected range</em></div><div class="kpi"><small>Vibration RMS</small><strong id="vibrationKpi">2.4 <span>mm/s</span></strong><em>Illustrative reading</em></div><div class="kpi"><small>Temperature</small><strong id="temperatureKpi">61 <span>°C</span></strong><em>Illustrative reading</em></div></div>
+<div class="product-chart"><div class="chart-heading"><div><small>SIGNAL ANALYSIS / 24 H WINDOW</small><strong id="plotTitle">Vibration trend</strong></div><div class="chart-legend">— &nbsp; SAMPLE SERIES</div></div><div class="chart-tabs"><button class="chart-tab active" data-chart="vibration" type="button">Vibration</button><button class="chart-tab" data-chart="temperature" type="button">Temperature</button><button class="chart-tab" data-chart="condition" type="button">Condition</button></div><div class="chart-window"><div class="chart-axis"><span>HIGH</span><span>70</span><span>40</span><span>LOW</span></div><svg viewBox="0 0 760 165" preserveAspectRatio="none"><defs><linearGradient id="plotFade" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#00a6c7" stop-opacity=".19"/><stop offset="1" stop-color="#00a6c7" stop-opacity="0"/></linearGradient></defs><path id="plotFill" class="plot-fill" d="M0 110 C40 102 60 118 90 99 S150 106 180 85 S240 102 270 73 S330 94 360 68 S420 87 450 59 S510 78 540 52 S600 70 630 46 S700 60 760 30 L760 165 L0 165Z"/><path id="plotLine" class="plot-line" d="M0 110 C40 102 60 118 90 99 S150 106 180 85 S240 102 270 73 S330 94 360 68 S420 87 450 59 S510 78 540 52 S600 70 630 46 S700 60 760 30"/></svg></div><div class="chart-times"><span>00:00</span><span>04:00</span><span>08:00</span><span>12:00</span><span>16:00</span><span>20:00</span><span>24:00</span></div>
+<div class="product-insight"><div class="insight-mark">↗</div><div><small>MODEL INTERPRETATION / DEMO</small><p id="insightText">The sample trend shows a gradual increase. Compare operating context before deciding whether the change needs inspection.</p></div></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="machine-experience" id="machine">
+<div class="wrap">
+<div class="chapter-head reveal"><div><div class="chapter-kicker">03 / The digital twin</div><h2>Get closer<br>to the <em>machine.</em></h2></div><p>Select a sensor point to explore what the monitoring layer is designed to observe. This interactive 3D model is a product demonstration, not a connected physical asset.</p></div>
+<div class="explorer reveal">
+<div class="explorer-stage"><canvas id="explorerMachine" aria-label="Interactive three-dimensional industrial motor and pump"></canvas><div class="explorer-caption">DIGITAL TWIN / MG-042<span>SELECT A MONITORING POINT</span></div><div class="explorer-markers"><button class="active" type="button" data-sensor="bearing">01 · Bearing</button><button type="button" data-sensor="motor">02 · Motor</button><button type="button" data-sensor="thermal">03 · Thermal</button></div></div>
+<aside class="explorer-panel"><div class="kicker">Sensor / <span id="sensorCode">01</span></div><h3 id="sensorTitle">Bearing vibration</h3><p id="sensorDescription">Monitor vibration behaviour around the bearing housing to help identify changes in rotating dynamics.</p>
+<div class="sensor-data"><div class="sensor-row"><span>MEASURED PARAMETER</span><strong id="sensorParameter">Vibration RMS</strong></div><div class="sensor-row"><span>ILLUSTRATIVE VALUE</span><strong id="sensorValue">2.4 mm/s</strong></div><div class="sensor-row"><span>OBSERVATION</span><strong id="sensorObservation">Stable trend</strong></div></div>
+<div class="sensor-interpretation"><small>WHY IT MATTERS</small><p id="sensorWhy">A shift in vibration behaviour may be an early reason to investigate bearing condition and operating context.</p></div></aside>
+</div>
+</div>
+</section>
+<section class="process-section" id="workflow">
+<div class="wrap">
+<div class="process-heading reveal"><div><div class="kicker">04 / The workflow</div><h2>One signal.<br>A clearer <span style="color:var(--cyan-bright)">next move.</span></h2></div><p>Move from measurement to maintenance action through a workflow designed to make equipment behaviour easier to interpret.</p></div>
+<div class="process-steps">
+<article class="process-step reveal"><div class="step-index">STEP / 01</div><h3>Measure</h3><p>Collect condition signals from priority machines and critical points.</p><div class="step-arrow">↘</div></article>
+<article class="process-step reveal"><div class="step-index">STEP / 02</div><h3>Understand</h3><p>Put readings into context and follow how machine behaviour changes.</p><div class="step-arrow">↘</div></article>
+<article class="process-step reveal"><div class="step-index">STEP / 03</div><h3>Investigate</h3><p>Surface deviations that may deserve attention from the maintenance team.</p><div class="step-arrow">↘</div></article>
+<article class="process-step reveal"><div class="step-index">STEP / 04</div><h3>Act</h3><p>Use clearer information to prioritize inspection and plan maintenance.</p><div class="step-arrow">↗</div></article>
+</div>
+</div>
+</section>
+<section class="industries" id="industries">
+<div class="wrap">
+<div class="chapter-head reveal"><div><div class="chapter-kicker">05 / Industrial environments</div><h2>Built around<br>real <em>operations.</em></h2></div><p>Explore applications in environments where equipment condition influences production continuity, service reliability and operating cost.</p></div>
+<div class="industry-grid">
+<article class="industry reveal"><div class="industry-number">01 / PROCESS</div><div class="industry-symbol">⌁</div><div><h3>Food & beverage</h3><p>Production lines, motors and critical rotating assets.</p></div></article>
+<article class="industry reveal"><div class="industry-number">02 / MANUFACTURING</div><div class="industry-symbol">◈</div><div><h3>Textiles</h3><p>Motors, spindles and continuous machinery.</p></div></article>
+<article class="industry reveal"><div class="industry-number">03 / MATERIALS</div><div class="industry-symbol">▤</div><div><h3>Plastics</h3><p>Processing equipment and production systems.</p></div></article>
+<article class="industry reveal"><div class="industry-number">04 / INFRASTRUCTURE</div><div class="industry-symbol">≈</div><div><h3>Water & utilities</h3><p>Pumps, stations and essential equipment.</p></div></article>
+</div>
+</div>
+</section>
+<section class="final-cta"><div class="wrap final-cta-inner reveal"><div><div class="kicker">Start with what matters</div><h2>Make machine health visible.</h2><p>Start with a focused pilot around a small group of critical assets and the signals that matter to your team.</p></div><a class="btn" href="#contact">Discuss a pilot <span>↗</span></a></div></section>
+<section class="contact" id="contact"><div class="wrap contact-grid">
+<div class="contact-copy reveal"><div class="kicker">Let's start a conversation</div><h2>Bring your<br>machines into<br>focus.</h2><p>Tell us about your operating environment and the equipment you want to monitor. We can use that context to shape a relevant pilot discussion.</p></div>
+<form class="contact-form reveal" id="contactForm">
+<div class="field"><label for="name">Name</label><input id="name" name="name" required placeholder="Your name"></div><div class="field"><label for="company">Company</label><input id="company" name="company" placeholder="Company name"></div><div class="field"><label for="email">Work email</label><input id="email" name="email" type="email" required placeholder="name@company.com"></div><div class="field"><label for="equipment">Equipment type</label><input id="equipment" name="equipment" placeholder="Motors, pumps, compressors..."></div><div class="field full"><label for="message">What would you like to monitor?</label><textarea id="message" name="message" placeholder="Share a little about your equipment and maintenance challenge."></textarea></div>
+<button class="btn btn-primary" type="submit">Prepare enquiry <span>↗</span></button><div class="form-note">Prototype enquiry form — connect an email or CRM endpoint before publishing to receive submissions.</div><div class="form-status" id="formStatus" aria-live="polite"></div>
+</form>
 </div></section>
 </main>
-<footer><div class="wrap footer-inner"><span>© <span id="year"></span> MachineGuard AI. Industrial equipment intelligence.</span><div class="footer-links"><a href="#platform">Platform</a><a href="#industries">Industries</a><a href="#contact">Contact</a></div></div></footer>
+<footer><div class="wrap footer-inner"><span>© <span id="year"></span> MachineGuard AI. Industrial equipment intelligence.</span><div class="footer-links"><a href="#signals">Signals</a><a href="#platform">Platform</a><a href="#machine">Digital twin</a><a href="#contact">Contact</a></div></div></footer>
 <script>
-
-const introScreen=document.getElementById('introScreen');
-const finishIntro=()=>{if(!introScreen||introScreen.classList.contains('is-leaving'))return;introScreen.classList.add('is-leaving');setTimeout(()=>introScreen.remove(),950)};
-document.getElementById('introSkip').addEventListener('click',finishIntro);
-if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){finishIntro()}else{window.setTimeout(finishIntro,4200)}
-
-const menuBtn=document.getElementById('menuBtn'),navLinks=document.getElementById('navLinks');
-menuBtn.addEventListener('click',()=>navLinks.classList.toggle('open'));
-navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
-document.getElementById('year').textContent=new Date().getFullYear();
-const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});
-document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%3)*85+'ms';observer.observe(el)});
-const stage=document.querySelector('.visual');if(stage&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;stage.style.transform='perspective(1100px) rotateY('+(x*3)+'deg) rotateX('+(-y*3)+'deg)'});stage.addEventListener('pointerleave',()=>stage.style.transform='')}
-
-const signalPresets={
- vibration:{title:'Vibration trend',insight:'Track vibration behaviour over time to help identify deviations that may warrant inspection.',line:'M0 112 C40 106 55 110 85 91 S135 102 165 83 S215 98 245 74 S300 85 330 69 S380 82 410 58 S460 72 490 52 S550 60 620 34'},
- temperature:{title:'Temperature trend',insight:'Review thermal behaviour alongside operating context before deciding whether a change needs attention.',line:'M0 124 C40 122 55 116 85 119 S135 108 165 111 S215 93 245 98 S300 91 330 78 S380 84 410 70 S460 73 490 57 S550 62 620 45'},
- condition:{title:'Condition signal',insight:'Combine multiple indicators into a clearer equipment-health discussion for the maintenance team.',line:'M0 108 C40 105 55 110 85 102 S135 104 165 94 S215 96 245 84 S300 88 330 72 S380 78 410 66 S460 69 490 49 S550 55 620 39'}
-};
-document.querySelectorAll('.chart-tab').forEach(button=>button.addEventListener('click',()=>{
- const item=signalPresets[button.dataset.signal];document.querySelectorAll('.chart-tab').forEach(b=>b.classList.toggle('selected',b===button));
- document.getElementById('signalTitle').textContent=item.title;document.getElementById('signalInsight').textContent=item.insight;
- const line=document.querySelector('.chart-line'),fill=document.querySelector('.chart-area-fill');line.setAttribute('d',item.line);fill.setAttribute('d',item.line+' L620 170 L0 170Z');
-}));
-
-document.getElementById('contactForm').addEventListener('submit',e=>{e.preventDefault();const f=e.currentTarget;if(!f.reportValidity())return;document.getElementById('formStatus').textContent='The form is ready. Connect a backend or CRM endpoint to receive enquiries.';});
+(function(){
+ const intro=document.getElementById('introScreen');
+ function finishIntro(){if(!intro||intro.classList.contains('is-leaving'))return;intro.classList.add('is-leaving');setTimeout(function(){intro.remove();document.body.style.overflowX='hidden'},900)}
+ const skip=document.getElementById('introSkip');if(skip)skip.addEventListener('click',finishIntro);
+ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)finishIntro();else window.setTimeout(finishIntro,3900);
+ const nav=document.getElementById('siteNav');window.addEventListener('scroll',function(){nav.classList.toggle('scrolled',window.scrollY>20)},{passive:true});
+ const menu=document.getElementById('menuBtn'),links=document.getElementById('navLinks');
+ menu.addEventListener('click',function(){const open=links.classList.toggle('open');menu.setAttribute('aria-expanded',String(open))});
+ links.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){links.classList.remove('open');menu.setAttribute('aria-expanded','false')})});
+ document.getElementById('year').textContent=new Date().getFullYear();
+ const observer=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}})},{threshold:.12});
+ document.querySelectorAll('.reveal').forEach(function(el){observer.observe(el)});
+ const chartSets={
+ vibration:{title:'Vibration trend',line:'M0 110 C40 102 60 118 90 99 S150 106 180 85 S240 102 270 73 S330 94 360 68 S420 87 450 59 S510 78 540 52 S600 70 630 46 S700 60 760 30',insight:'The sample trend shows a gradual increase. Compare operating context before deciding whether the change needs inspection.',vibration:'2.4',temperature:'61',condition:'92'},
+ temperature:{title:'Temperature trend',line:'M0 122 C35 118 55 112 90 116 S145 105 180 108 S235 94 270 99 S325 90 360 78 S415 84 450 68 S505 76 540 60 S605 64 630 52 S700 57 760 42',insight:'The sample temperature rises gradually. Review load and ambient conditions alongside the trend before drawing conclusions.',vibration:'2.4',temperature:'68',condition:'88'},
+ condition:{title:'Condition index',line:'M0 34 C40 38 60 42 90 45 S150 43 180 52 S240 48 270 63 S330 58 360 65 S420 68 450 76 S510 72 540 83 S600 79 630 91 S700 88 760 104',insight:'The illustrative condition score moves lower across this window. A real deployment would combine validated thresholds and operating context.',vibration:'3.1',temperature:'64',condition:'78'}
+ };
+ document.querySelectorAll('.chart-tab').forEach(function(btn){btn.addEventListener('click',function(){const d=chartSets[btn.dataset.chart];document.querySelectorAll('.chart-tab').forEach(function(b){b.classList.toggle('active',b===btn)});document.getElementById('plotTitle').textContent=d.title;document.getElementById('plotLine').setAttribute('d',d.line);document.getElementById('plotFill').setAttribute('d',d.line+' L760 165 L0 165Z');document.getElementById('insightText').textContent=d.insight;document.getElementById('vibrationKpi').innerHTML=d.vibration+' <span>mm/s</span>';document.getElementById('temperatureKpi').innerHTML=d.temperature+' <span>°C</span>';document.getElementById('conditionKpi').innerHTML=d.condition+' <span>/ 100</span>';document.getElementById('conditionState').textContent=Number(d.condition)>85?'● Within expected range':'● Review recommended'})});
+ const sensorData={
+ bearing:{code:'01',title:'Bearing vibration',desc:'Monitor vibration behaviour around the bearing housing to help identify changes in rotating dynamics.',parameter:'Vibration RMS',value:'2.4 mm/s',observation:'Stable trend',why:'A shift in vibration behaviour may be an early reason to investigate bearing condition and operating context.'},
+ motor:{code:'02',title:'Motor condition',desc:'Follow the behaviour of the motor body and drive-end assembly as operating conditions change.',parameter:'Velocity RMS',value:'1.8 mm/s',observation:'Normal sample',why:'Comparing the same operating window over time can help separate normal variation from an emerging pattern.'},
+ thermal:{code:'03',title:'Thermal monitoring',desc:'Track temperature around key motor zones and compare the reading with load and ambient conditions.',parameter:'Surface temperature',value:'61 °C',observation:'Within sample band',why:'A sustained temperature shift may justify checking cooling, loading, lubrication and nearby conditions.'}
+ };
+ document.querySelectorAll('[data-sensor]').forEach(function(btn){btn.addEventListener('click',function(){const d=sensorData[btn.dataset.sensor];document.querySelectorAll('[data-sensor]').forEach(function(b){b.classList.toggle('active',b===btn)});document.getElementById('sensorCode').textContent=d.code;document.getElementById('sensorTitle').textContent=d.title;document.getElementById('sensorDescription').textContent=d.desc;document.getElementById('sensorParameter').textContent=d.parameter;document.getElementById('sensorValue').textContent=d.value;document.getElementById('sensorObservation').textContent=d.observation;document.getElementById('sensorWhy').textContent=d.why;window.dispatchEvent(new CustomEvent('mg-sensor',{detail:{sensor:btn.dataset.sensor}}))})});
+ document.getElementById('contactForm').addEventListener('submit',function(e){e.preventDefault();if(!e.currentTarget.reportValidity())return;document.getElementById('formStatus').textContent='Your enquiry is prepared. Connect the form to an email or CRM endpoint to receive it.'});
+})();
+</script>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.js';
+(function(){
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function buildMachine(canvasId,interactive){
+  const canvas=document.getElementById(canvasId);if(!canvas)return null;
+  let renderer,scene,camera,root,raf=0,observer;
+  try{
+   renderer=new THREE.WebGLRenderer({canvas:canvas,alpha:true,antialias:true,powerPreference:'high-performance'});
+   renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.7));
+   renderer.outputColorSpace=THREE.SRGBColorSpace;
+   renderer.toneMapping=THREE.ACESFilmicToneMapping;
+   renderer.toneMappingExposure=1.25;
+   scene=new THREE.Scene();
+   camera=new THREE.PerspectiveCamera(34,1,.1,100);camera.position.set(4.7,3.1,6.9);
+   scene.add(new THREE.HemisphereLight(0xb9efff,0x142333,2.1));
+   const key=new THREE.DirectionalLight(0xe8f8ff,3.4);key.position.set(4,7,5);scene.add(key);
+   const rim=new THREE.PointLight(0x00bde0,90,13,2);rim.position.set(-4,2.7,-2);scene.add(rim);
+   const cyan=new THREE.PointLight(0x00a6c7,36,9,2);cyan.position.set(2,1,3);scene.add(cyan);
+   const steel=new THREE.MeshStandardMaterial({color:0x526e80,metalness:.84,roughness:.29});
+   const darkSteel=new THREE.MeshStandardMaterial({color:0x172e40,metalness:.88,roughness:.33});
+   const edgeSteel=new THREE.MeshStandardMaterial({color:0x9bb4c1,metalness:.9,roughness:.25});
+   const black=new THREE.MeshStandardMaterial({color:0x0a1a28,metalness:.8,roughness:.38});
+   const cyanMat=new THREE.MeshStandardMaterial({color:0x00a6c7,emissive:0x00657c,emissiveIntensity:1.3,metalness:.5,roughness:.24});
+   const glowMat=new THREE.MeshBasicMaterial({color:0x65e4f5});
+   root=new THREE.Group();scene.add(root);
+   function mesh(geo,mat,x,y,z,group){const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;(group||root).add(m);return m}
+   function box(w,h,d,mat,x,y,z,g){return mesh(new THREE.BoxGeometry(w,h,d),mat,x,y,z,g)}
+   function cyl(r1,r2,len,mat,x,y,z,rot=0,g){const m=mesh(new THREE.CylinderGeometry(r1,r2,len,64,1,false),mat,x,y,z,g);m.rotation.z=Math.PI/2+rot;return m}
+   function torus(r,t,mat,x,y,z,rot=0,g){const m=mesh(new THREE.TorusGeometry(r,t,12,72),mat,x,y,z,g);m.rotation.y=Math.PI/2+rot;return m}
+   // Heavy machine skid and vibration-isolated feet.
+   box(5.1,.24,2.45,darkSteel,0,-1.18,0);
+   box(4.5,.07,2.05,edgeSteel,0,-1.04,0);
+   for(let x of [-1.85,1.85])for(let z of [-.82,.82]){box(.48,.2,.38,black,x,-.88,z);cyl(.11,.11,.08,edgeSteel,x,-.75,z,Math.PI/2)}
+   // Motor body, cooling fins and end bells.
+   cyl(.88,.88,2.25,steel,.35,.02,0);
+   for(let x=-.65;x<=1.42;x+=.115){cyl(.94,.94,.035,edgeSteel,x,.02,0)}
+   cyl(.98,.98,.18,darkSteel,-.82,.02,0);
+   cyl(.98,.98,.18,darkSteel,1.5,.02,0);
+   cyl(.76,.76,.2,edgeSteel,-.95,.02,0);
+   cyl(.8,.8,.16,steel,1.62,.02,0);
+   // Rear fan cowl and radial ventilation.
+   cyl(.68,.68,.34,darkSteel,1.92,.02,0);
+   torus(.67,.055,edgeSteel,2.1,.02,0);
+   for(let a=0;a<24;a++){const ang=a*Math.PI*2/24;const rib=box(.38,.045,.055,black,2.12,.02+Math.cos(ang)*.39,Math.sin(ang)*.39);rib.rotation.x=ang}
+   // Front drive shaft, coupling guard and pump assembly.
+   cyl(.19,.19,.72,edgeSteel,-1.45,.02,0);
+   torus(.39,.055,edgeSteel,-1.72,.02,0);
+   cyl(.58,.58,.2,steel,-1.92,.02,0);
+   const pump=cyl(.56,.44,.92,darkSteel,-2.32,.02,0);pump.scale.set(1,1.08,1.1);
+   cyl(.46,.35,.18,edgeSteel,-2.82,.02,0);
+   cyl(.31,.31,.25,steel,-2.98,.02,0);
+   // Pump volute suggestion and inlet/outlet flanges.
+   const volute=mesh(new THREE.TorusGeometry(.49,.17,24,80,Math.PI*1.75),steel,-2.37,.12,0);volute.rotation.y=Math.PI/2;volute.rotation.z=-.7;
+   cyl(.3,.3,.18,edgeSteel,-2.38,.66,0);
+   cyl(.29,.29,.14,darkSteel,-2.38,.82,0);
+   cyl(.29,.29,.17,steel,-2.38,-.58,0);
+   // Pump flange bolts.
+   for(let a=0;a<12;a++){const ang=a*Math.PI*2/12;mesh(new THREE.SphereGeometry(.055,12,10),edgeSteel,-2.9,.02+Math.cos(ang)*.37,Math.sin(ang)*.37)}
+   // Terminal box and cable route.
+   box(.92,.37,.78,darkSteel,.45,1.02,0);
+   box(.76,.055,.64,edgeSteel,.45,1.235,0);
+   for(let x of [.18,.45,.72])box(.07,.07,.07,black,x,1.29,.08);
+   const cablePts=[new THREE.Vector3(.55,1.2,.25),new THREE.Vector3(.8,1.52,.45),new THREE.Vector3(1.15,1.62,.5),new THREE.Vector3(1.3,1.4,.44)];
+   const cableCurve=new THREE.CatmullRomCurve3(cablePts);
+   mesh(new THREE.TubeGeometry(cableCurve,40,.045,12,false),black,0,0,0);
+   // Bearing housings and sensor nodes.
+   box(.52,.22,.62,black,-1.02,.83,0);box(.45,.08,.55,edgeSteel,-1.02,.98,0);
+   box(.38,.22,.42,black,.98,.85,0);box(.34,.07,.38,edgeSteel,.98,.98,0);
+   const sensorPositions=[[-1.02,1.12,.04],[.98,1.11,0],[.4,1.36,-.12]];
+   const sensorMeshes=[];
+   sensorPositions.forEach(function(p,i){const pad=box(.23,.1,.23,cyanMat,p[0],p[1],p[2]);const dot=mesh(new THREE.SphereGeometry(.075,18,12),glowMat,p[0],p[1]+.08,p[2]);const ring=mesh(new THREE.TorusGeometry(.15,.012,8,36),glowMat,p[0],p[1]+.1,p[2]);ring.rotation.x=Math.PI/2;sensorMeshes.push({pad:pad,dot:dot,ring:ring})});
+   // Surface details and foot bolts.
+   for(let x of [-1.92,1.92])for(let z of [-.82,.82])mesh(new THREE.CylinderGeometry(.08,.08,.06,20),edgeSteel,x,-1.025,z);
+   // Thin luminous diagnostic trace wrapping the housing.
+   const tracePts=[];for(let i=0;i<=80;i++){const a=(i/80)*Math.PI*2;tracePts.push(new THREE.Vector3(.15,.02+1.01*Math.cos(a),.0+1.01*Math.sin(a)))}
+   const trace=new THREE.CatmullRomCurve3(tracePts);mesh(new THREE.TubeGeometry(trace,120,.008,6,false),cyanMat,0,0,0);
+   // Ground plane and technical rings.
+   const floor=new THREE.Mesh(new THREE.PlaneGeometry(24,18),new THREE.MeshStandardMaterial({color:0x071725,metalness:.35,roughness:.7}));floor.rotation.x=-Math.PI/2;floor.position.y=-1.33;scene.add(floor);
+   const grid=new THREE.GridHelper(20,40,0x087c99,0x15374a);grid.position.y=-1.315;grid.material.transparent=true;grid.material.opacity=.22;scene.add(grid);
+   const halo=new THREE.Mesh(new THREE.TorusGeometry(3.15,.012,8,120),new THREE.MeshBasicMaterial({color:0x00a6c7,transparent:true,opacity:.32}));halo.rotation.x=Math.PI/2;halo.position.y=-1.27;root.add(halo);
+   const ring2=new THREE.Mesh(new THREE.TorusGeometry(2.45,.006,6,120),new THREE.MeshBasicMaterial({color:0x7bdff0,transparent:true,opacity:.2}));ring2.rotation.x=Math.PI/2;ring2.position.y=-1.265;root.add(ring2);
+   // Dust-like points for atmospheric depth.
+   const points=new Float32Array(260*3);for(let i=0;i<260;i++){points[i*3]=(Math.random()-.5)*11;points[i*3+1]=Math.random()*4-1.3;points[i*3+2]=(Math.random()-.5)*8}
+   const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(points,3));const dust=new THREE.Points(pg,new THREE.PointsMaterial({color:0x53cfe1,size:.018,transparent:true,opacity:.36}));scene.add(dust);
+   const model={renderer:renderer,scene:scene,camera:camera,root:root,canvas:canvas,halo:halo,dust:dust,sensors:sensorMeshes};
+   function resize(){const w=Math.max(1,canvas.clientWidth),h=Math.max(1,canvas.clientHeight);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+   resize();const ro=new ResizeObserver(resize);ro.observe(canvas);
+   let px=0,py=0,targetX=0,targetY=0,scrollMix=0,clock=new THREE.Clock();
+   canvas.addEventListener('pointermove',function(e){const r=canvas.getBoundingClientRect();px=(e.clientX-r.left)/r.width-.5;py=(e.clientY-r.top)/r.height-.5});
+   canvas.addEventListener('pointerleave',function(){px=0;py=0});
+   function animate(){raf=requestAnimationFrame(animate);const t=clock.getElapsedTime();targetY+=(px*.24-targetY)*.035;targetX+=(-py*.12-targetX)*.035;root.rotation.y=(reduced?0:t*.035)+targetY;root.rotation.x=targetX;halo.rotation.z=reduced?0:t*.08;dust.rotation.y=reduced?0:t*.006;sensorMeshes.forEach(function(s,i){const pulse=1+Math.sin(t*2.2+i*1.7)*.12;s.ring.scale.setScalar(pulse);s.dot.material.opacity=.78+Math.sin(t*2+i)*.22});renderer.render(scene,camera)}
+   animate();return model;
+  }catch(err){console.warn('3D scene unavailable for '+canvasId,err);canvas.style.display='none';return null}
+ }
+ const hero=buildMachine('heroMachine',false);const twin=buildMachine('explorerMachine',true);
+ window.addEventListener('mg-sensor',function(e){if(!twin)return;const idx={bearing:0,motor:1,thermal:2}[e.detail.sensor]||0;twin.sensors.forEach(function(s,i){s.pad.material.color.setHex(i===idx?0x65e4f5:0x00a6c7);s.dot.scale.setScalar(i===idx?1.35:1);s.ring.material.opacity=i===idx?.95:.35})});
+})();
 </script>
 </body></html>
