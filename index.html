@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#081827">
+<meta name="description" content="MachineGuard AI turns machine signals into actionable maintenance intelligence. Detect anomalies earlier, reduce unplanned downtime, and make equipment health visible.">
+<title>MachineGuard AI — Industrial Intelligence</title>
+<style>
+:root{--ink:#081827;--navy:#102b43;--navy2:#153b56;--steel:#9fb2c2;--cyan:#00b8d9;--cyan2:#65e4f5;--paper:#f4f8fa;--white:#f7fbff;--muted:#8ba1b2;--line:rgba(159,190,208,.19);--max:1200px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--ink);color:var(--white);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;line-height:1.55}a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}.wrap{width:min(var(--max),calc(100% - 48px));margin:auto}
+.nav{height:82px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:20;background:rgba(8,24,39,.86);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:28px}.brand{display:flex;align-items:center;gap:10px;min-width:220px}.brand-symbol{width:42px;height:42px;display:block}.brand-name{font-size:17px;font-weight:760;letter-spacing:-.045em}.brand-name span{color:var(--cyan)}.links{display:flex;gap:30px;color:#b7c7d2;font-size:12px;font-weight:650}.links a:hover{color:white}.nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:4px;padding:12px 18px;font-size:12px;font-weight:750;letter-spacing:.02em;transition:.2s ease}.nav-cta,.btn-primary{background:var(--cyan);color:#041722;border:1px solid var(--cyan)}.nav-cta:hover,.btn-primary:hover{background:var(--cyan2);transform:translateY(-2px)}.btn-secondary{border:1px solid rgba(159,190,208,.34);color:#eaf4f9;background:rgba(255,255,255,.025)}.btn-secondary:hover{border-color:var(--cyan);transform:translateY(-2px)}.menu{display:none;background:none;border:1px solid var(--line);color:white;border-radius:4px;padding:9px}
+.hero{position:relative;overflow:hidden;padding:112px 0 92px;background:radial-gradient(ellipse at 76% 40%,rgba(0,184,217,.13),transparent 35%),linear-gradient(135deg,#0a2032,#081827 65%)}.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(117,174,203,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(117,174,203,.055) 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(to bottom,black,transparent 90%);pointer-events:none}.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:55px;position:relative}.eyebrow{display:flex;align-items:center;gap:11px;color:var(--cyan2);font-size:10px;letter-spacing:.22em;font-weight:800;text-transform:uppercase}.eyebrow:before{content:"";width:28px;height:1px;background:var(--cyan)}h1{font-size:clamp(43px,6.2vw,76px);line-height:.99;letter-spacing:-.065em;margin:24px 0 24px;max-width:720px;font-weight:740}h1 em{font-style:normal;color:var(--cyan)}.hero-copy{font-size:16px;line-height:1.8;color:#a8bdcb;max-width:570px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}.proofline{display:flex;gap:22px;flex-wrap:wrap;margin-top:48px;color:#7992a5;font-size:10px;letter-spacing:.11em;text-transform:uppercase}.proofline span{display:flex;align-items:center;gap:8px}.proofline i{width:5px;height:5px;border-radius:50%;background:var(--cyan);display:inline-block}
+.visual{position:relative;min-height:470px;border:1px solid rgba(159,190,208,.18);border-radius:10px;background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.012));box-shadow:0 35px 90px rgba(0,0,0,.25);padding:28px;overflow:hidden}.visual:before{content:"";position:absolute;width:380px;height:380px;border-radius:50%;background:rgba(0,184,217,.1);filter:blur(65px);right:-110px;top:15px}.visual-head{display:flex;justify-content:space-between;align-items:center;position:relative;color:#9eb4c3;font-size:10px;letter-spacing:.14em;text-transform:uppercase}.live{color:#7fe7ba;display:flex;align-items:center;gap:7px}.live:before{content:"";width:6px;height:6px;border-radius:50%;background:#48d597;box-shadow:0 0 12px #48d597}.machine-art{height:245px;display:grid;place-items:center;position:relative}.machine-art svg{width:100%;max-width:380px;filter:drop-shadow(0 15px 24px rgba(0,0,0,.25))}.telemetry{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;position:relative}.metric{padding:13px 12px;border:1px solid var(--line);background:rgba(4,17,28,.45);border-radius:5px}.metric small{display:block;color:#8099aa;font-size:9px;letter-spacing:.1em;text-transform:uppercase}.metric strong{display:block;font-size:20px;letter-spacing:-.04em;margin-top:4px}.metric strong span{font-size:10px;color:var(--cyan);font-weight:600}.spark{height:25px;margin-top:6px}.spark svg{width:100%;height:100%;overflow:visible}
+.section{padding:100px 0}.section-light{background:var(--paper);color:var(--ink)}.section-dark{background:#0b2032}.section-head{display:flex;justify-content:space-between;align-items:end;gap:35px;margin-bottom:48px}.kicker{color:#078ba8;font-size:10px;letter-spacing:.2em;font-weight:800;text-transform:uppercase}.section-dark .kicker{color:var(--cyan)}h2{font-size:clamp(32px,4vw,48px);line-height:1.05;letter-spacing:-.055em;margin:12px 0 0;font-weight:720}.section-intro{max-width:430px;color:#6c8190;font-size:14px;line-height:1.8}.section-dark .section-intro{color:#93a9b8}
+.problem-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#dce5ea;border:1px solid #dce5ea}.problem{background:var(--paper);padding:28px;min-height:190px}.number{font-size:11px;color:#078ba8;letter-spacing:.12em}.problem h3{font-size:18px;letter-spacing:-.03em;margin:25px 0 9px}.problem p{font-size:12px;color:#718492;line-height:1.75;margin:0}
+.solution-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.feature{padding:26px;border:1px solid var(--line);border-radius:6px;background:linear-gradient(145deg,rgba(255,255,255,.035),rgba(255,255,255,.012));min-height:225px}.feature-icon{width:38px;height:38px;border:1px solid rgba(0,184,217,.38);color:var(--cyan);display:grid;place-items:center;border-radius:5px;font-size:17px}.feature h3{font-size:17px;margin:23px 0 8px;letter-spacing:-.025em}.feature p{color:#91a7b6;font-size:12px;line-height:1.8;margin:0}
+.workflow{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid #d9e3e9;border-bottom:1px solid #d9e3e9}.step{padding:28px 24px 30px 0;position:relative}.step:not(:last-child):after{content:"";position:absolute;right:20px;top:42px;width:24px;height:1px;background:var(--cyan)}.step-no{font-size:10px;color:#078ba8;letter-spacing:.15em}.step h3{font-size:17px;margin:22px 0 9px}.step p{font-size:12px;color:#718492;line-height:1.75;margin:0;max-width:230px}
+.sectors{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.sector{min-height:155px;padding:22px;border:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;background:rgba(255,255,255,.025)}.sector b{font-size:15px}.sector span{color:#839bab;font-size:10px;letter-spacing:.08em;text-transform:uppercase}.sector .sector-mark{font-size:22px;color:var(--cyan)}
+.cta-band{padding:70px 0;background:linear-gradient(105deg,#0b2c43,#0c3a50);border-top:1px solid rgba(0,184,217,.25);border-bottom:1px solid rgba(0,184,217,.25)}.cta-inner{display:flex;justify-content:space-between;align-items:center;gap:30px}.cta-inner h2{max-width:650px;margin:0}.cta-inner p{color:#a5bdcb;font-size:13px;margin:13px 0 0}
+.contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px}.contact-copy p{color:#93a9b8;font-size:13px;line-height:1.8;max-width:370px}.contact-form{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}.field label{font-size:10px;color:#9ab0bf;letter-spacing:.1em;text-transform:uppercase}.field input,.field textarea{background:#0c2438;border:1px solid var(--line);padding:13px;color:white;border-radius:3px;outline:none}.field input:focus,.field textarea:focus{border-color:var(--cyan)}.field textarea{min-height:100px;resize:vertical}.form-note{grid-column:1/-1;color:#7892a4;font-size:10px}.form-status{grid-column:1/-1;color:var(--cyan2);font-size:12px;min-height:18px}
+footer{padding:28px 0;border-top:1px solid var(--line);background:#06131f}.footer-inner{display:flex;justify-content:space-between;gap:20px;align-items:center;color:#71899b;font-size:10px}.footer-links{display:flex;gap:20px}.footer-links a:hover{color:white}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}.reveal.visible{opacity:1;transform:none}
+@media(max-width:900px){.links{gap:15px}.hero-grid{grid-template-columns:1fr;gap:35px}.visual{max-width:650px}.section-head{display:block}.section-intro{margin-top:18px}.solution-grid{grid-template-columns:repeat(2,1fr)}.sectors{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.wrap{width:min(var(--max),calc(100% - 32px))}.nav{height:70px}.links{display:none;position:absolute;top:69px;left:0;right:0;padding:20px 24px;background:#081827;border-bottom:1px solid var(--line);flex-direction:column}.links.open{display:flex}.nav-cta{display:none}.menu{display:block}.brand{min-width:0}.hero{padding:78px 0 65px}.hero-grid{gap:30px}h1{font-size:48px}.hero-copy{font-size:14px}.proofline{gap:13px;margin-top:32px}.visual{padding:18px;min-height:420px}.machine-art{height:210px}.metric{padding:10px 8px}.metric strong{font-size:17px}.section{padding:70px 0}.problem-grid,.solution-grid{grid-template-columns:1fr}.problem{min-height:0}.workflow{grid-template-columns:1fr 1fr}.step{padding:22px 15px 22px 0}.step:not(:last-child):after{display:none}.sectors{grid-template-columns:1fr 1fr}.sector{min-height:130px;padding:16px}.cta-inner{display:block}.cta-inner .btn{margin-top:24px}.contact-grid{grid-template-columns:1fr;gap:25px}.contact-form{grid-template-columns:1fr}.field.full,.form-note,.form-status{grid-column:1}.footer-inner{align-items:flex-start;flex-direction:column}.footer-links{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="nav"><div class="wrap nav-inner">
+<a class="brand" href="#top" aria-label="MachineGuard AI home"><svg class="brand-symbol" viewBox="0 0 360 328"
+           role="img" aria-labelledby="logoTitle logoDesc"
+           xmlns="http://www.w3.org/2000/svg">
+        
+        
+        <defs>
+          <linearGradient id="steel" x1="65" y1="50" x2="270" y2="270" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#f0f5f8"/>
+            <stop offset=".48" stop-color="#9eb2c1"/>
+            <stop offset="1" stop-color="#55748b"/>
+          </linearGradient>
+          <linearGradient id="cyan" x1="85" y1="90" x2="285" y2="250" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#72efff"/>
+            <stop offset=".48" stop-color="#00b8d9"/>
+            <stop offset="1" stop-color="#087ea8"/>
+          </linearGradient>
+          <linearGradient id="darkMetal" x1="100" y1="80" x2="270" y2="260" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#244a65"/>
+            <stop offset="1" stop-color="#102b43"/>
+          </linearGradient>
+          <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur stdDeviation="4" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+
+        <!-- Open gear arc: precision engineering, not a literal gear icon. -->
+        <g class="orbit" fill="none" stroke="url(#steel)" stroke-linecap="square">
+          <path d="M111 76 A112 112 0 0 1 286 119"
+                stroke-width="18" stroke-linecap="butt"/>
+          <path d="M294 144 A112 112 0 0 1 262 247"
+                stroke-width="8" opacity=".34" stroke-dasharray="2 11"/>
+          <path d="M98 232 A112 112 0 0 1 78 142"
+                stroke-width="8" opacity=".34" stroke-dasharray="2 11"/>
+          <path d="M105 68 l-13 -12 M119 57 l-5 -17 M139 49 l2 -18
+                   M160 46 l8 -16 M182 48 l13 -13"
+                stroke-width="7" stroke-linecap="round"/>
+        </g>
+
+        <!-- Main monogram: the M forms a strong machine frame. -->
+        <path d="M79 245 V105 L151 185 L222 105 V245"
+              fill="none" stroke="url(#steel)" stroke-width="25"
+              stroke-linejoin="bevel" stroke-linecap="square"/>
+
+        <!-- G is an open guard loop, deliberately not a generic shield. -->
+        <path d="M278 116
+                 C260 94 238 84 213 84
+                 C164 84 132 119 132 166
+                 C132 213 164 246 211 246
+                 C242 246 266 231 280 207
+                 L280 173 L231 173"
+              fill="none" stroke="url(#cyan)" stroke-width="19"
+              stroke-linecap="square" stroke-linejoin="round"/>
+
+        <!-- Condition-monitoring pulse integrated into the lower G counter. -->
+        <path class="signal"
+              d="M149 207 H174 L188 187 L203 226 L220 166
+                 L237 219 L249 198 L263 207 H291"
+              fill="none" stroke="#5deaff" stroke-width="6"
+              stroke-linecap="round" stroke-linejoin="round"
+              filter="url(#softGlow)"/>
+
+        <!-- Small sensor node and restrained highlight. -->
+        <g class="core">
+          <circle cx="220" cy="166" r="7" fill="#eafcff"/>
+          <circle cx="220" cy="166" r="3.5" fill="#00b8d9"/>
+        </g>
+        <path class="glint" d="M105 103 L151 153" stroke="#fff"
+              stroke-width="3" stroke-linecap="round" opacity=".2"/>
+      </svg><span class="brand-name">MachineGuard <span>AI</span></span></a>
+<div class="links" id="navLinks"><a href="#platform">Platform</a><a href="#how-it-works">How it works</a><a href="#industries">Industries</a><a href="#about">About</a></div>
+<a class="nav-cta" href="#contact">Talk to our team <span>↗</span></a><button class="menu" id="menuBtn" aria-label="Toggle navigation">☰</button>
+</div></nav>
+<main id="top">
+<section class="hero"><div class="wrap hero-grid">
+<div class="reveal"><div class="eyebrow">Industrial equipment intelligence</div><h1>Know your machines.<br><em>Before they fail.</em></h1>
+<p class="hero-copy">MachineGuard AI transforms equipment signals into clear maintenance intelligence — helping industrial teams spot abnormal behaviour earlier, plan interventions, and reduce unexpected downtime.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="#contact">Explore a pilot <span>↗</span></a><a class="btn btn-secondary" href="#platform">Discover the platform <span>↓</span></a></div>
+<div class="proofline"><span><i></i> Condition monitoring</span><span><i></i> Predictive insights</span><span><i></i> Retrofit-ready approach</span></div></div>
+<div class="visual reveal"><div class="visual-head"><span>Equipment health overview</span><span class="live">System concept</span></div>
+<div class="machine-art"><svg viewBox="0 0 440 250" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Industrial motor illustration">
+<defs><linearGradient id="metal" x1="75" y1="30" x2="350" y2="220"><stop stop-color="#7895A9"/><stop offset=".5" stop-color="#294A62"/><stop offset="1" stop-color="#142D45"/></linearGradient><linearGradient id="glow" x1="80" y1="0" x2="350" y2="240"><stop stop-color="#65E4F5"/><stop offset="1" stop-color="#00A6C7"/></linearGradient></defs>
+<path d="M67 188H373" stroke="#45657A" stroke-width="2"/><path d="M103 174V192M324 174V192" stroke="#7994A7" stroke-width="7"/>
+<rect x="86" y="76" width="246" height="99" rx="17" fill="url(#metal)" stroke="#7895A9" stroke-opacity=".65"/>
+<path d="M113 82V169M132 82V169M151 82V169M170 82V169M189 82V169M208 82V169" stroke="#9FB2C2" stroke-opacity=".36" stroke-width="5"/>
+<path d="M86 106H67V147H86M332 106H350V147H332" stroke="#9FB2C2" stroke-width="8"/>
+<circle cx="332" cy="125" r="38" fill="#102B43" stroke="#8BA8BA" stroke-width="8"/><circle cx="332" cy="125" r="22" fill="#173B55" stroke="#00B8D9" stroke-width="2"/><circle cx="332" cy="125" r="7" fill="#65E4F5"/>
+<path d="M90 76L110 48H300L326 76" stroke="#8EA8B9" stroke-width="6" stroke-linejoin="round"/><rect x="175" y="30" width="70" height="22" rx="4" fill="#173B55" stroke="#65E4F5" stroke-opacity=".7"/>
+<path d="M190 30V20H230V30" stroke="#65E4F5" stroke-opacity=".7" stroke-width="2"/>
+<path d="M102 206H310" stroke="url(#glow)" stroke-width="2" stroke-dasharray="4 8" opacity=".8"/>
+<circle cx="205" cy="125" r="6" fill="#65E4F5"/><circle cx="205" cy="125" r="16" stroke="#00B8D9" stroke-opacity=".45"/>
+<path d="M205 109V83H258V67" stroke="#00B8D9" stroke-width="1.5" stroke-dasharray="3 4"/><circle cx="258" cy="64" r="4" fill="#65E4F5"/>
+</svg></div>
+<div class="telemetry">
+<div class="metric"><small>Vibration</small><strong>Stable <span>●</span></strong><div class="spark"><svg viewBox="0 0 100 25"><path d="M0 15L10 13 18 16 26 8 34 17 42 12 50 14 58 6 66 15 74 12 82 17 90 9 100 12" stroke="#00B8D9" stroke-width="1.7" fill="none"/></svg></div></div>
+<div class="metric"><small>Temperature</small><strong>— <span>°C</span></strong><div class="spark"><svg viewBox="0 0 100 25"><path d="M0 17L12 16 24 14 36 15 48 11 60 13 72 9 84 11 100 7" stroke="#65E4F5" stroke-width="1.7" fill="none"/></svg></div></div>
+<div class="metric"><small>Machine status</small><strong>Monitor <span>↗</span></strong><div class="spark"><svg viewBox="0 0 100 25"><path d="M0 18L15 18 25 12 38 12 48 15 60 8 72 8 84 12 100 5" stroke="#00B8D9" stroke-width="1.7" fill="none"/></svg></div></div>
+</div></div>
+</div></section>
+<section class="section section-light" id="about"><div class="wrap">
+<div class="section-head reveal"><div><div class="kicker">The challenge</div><h2>Unplanned downtime<br>shouldn't be a surprise.</h2></div><p class="section-intro">Many maintenance decisions still rely on periodic checks or reacting after a machine behaves differently. Important signals can be missed between inspections.</p></div>
+<div class="problem-grid reveal"><article class="problem"><span class="number">01 / REACTIVE MAINTENANCE</span><h3>Problems found too late</h3><p>Teams often discover equipment issues after performance has already deteriorated or production has been disrupted.</p></article><article class="problem"><span class="number">02 / FRAGMENTED SIGNALS</span><h3>Data without context</h3><p>Machine readings are difficult to turn into a consistent view of equipment condition and changing behaviour.</p></article><article class="problem"><span class="number">03 / GENERIC THRESHOLDS</span><h3>One limit doesn't fit all</h3><p>Different machines have different operating patterns. Generic thresholds can miss meaningful changes or create noise.</p></article></div>
+</div></section>
+<section class="section section-dark" id="platform"><div class="wrap">
+<div class="section-head reveal"><div><div class="kicker">The MachineGuard approach</div><h2>From raw signals<br>to confident action.</h2></div><p class="section-intro">A connected monitoring approach designed to make equipment behaviour easier to understand — from sensing and data processing to useful alerts.</p></div>
+<div class="solution-grid reveal">
+<article class="feature"><div class="feature-icon">⌁</div><h3>Continuous sensing</h3><p>Capture relevant equipment signals such as vibration and temperature through sensor units designed for industrial monitoring.</p></article>
+<article class="feature"><div class="feature-icon">◌</div><h3>Machine-specific baselines</h3><p>Build a picture of normal operating behaviour and track meaningful deviations over time, rather than relying only on fixed generic limits.</p></article>
+<article class="feature"><div class="feature-icon">⌘</div><h3>AI anomaly detection</h3><p>Analyse incoming data to identify unusual patterns that may deserve investigation by the maintenance team.</p></article>
+<article class="feature"><div class="feature-icon">▤</div><h3>Clear monitoring dashboard</h3><p>Bring equipment status, signal history and alerts together in a focused view for operators and maintenance managers.</p></article>
+<article class="feature"><div class="feature-icon">◎</div><h3>Actionable alerts</h3><p>Highlight what changed and which measured signals contributed, helping teams decide what to inspect next.</p></article>
+<article class="feature"><div class="feature-icon">↔</div><h3>Connected when needed</h3><p>Support a practical deployment approach with local processing options and data synchronisation when connectivity is available.</p></article>
+</div></div></section>
+<section class="section section-light" id="how-it-works"><div class="wrap">
+<div class="section-head reveal"><div><div class="kicker">How it works</div><h2>A practical path to<br>equipment visibility.</h2></div><p class="section-intro">Start with the machines that matter most, establish their operating patterns, then use the resulting insight to guide maintenance priorities.</p></div>
+<div class="workflow reveal"><article class="step"><span class="step-no">STEP 01</span><h3>Connect</h3><p>Choose priority equipment and install the appropriate sensing units.</p></article><article class="step"><span class="step-no">STEP 02</span><h3>Learn</h3><p>Collect operating data and establish a baseline for each machine.</p></article><article class="step"><span class="step-no">STEP 03</span><h3>Detect</h3><p>Identify unusual behaviour and surface changes that need attention.</p></article><article class="step"><span class="step-no">STEP 04</span><h3>Act</h3><p>Review alerts, investigate equipment and plan maintenance action.</p></article></div>
+</div></section>
+<section class="section section-dark" id="industries"><div class="wrap">
+<div class="section-head reveal"><div><div class="kicker">Where it can help</div><h2>Built around real<br>industrial environments.</h2></div><p class="section-intro">The monitoring concept is relevant wherever equipment condition affects production continuity, service reliability or operating cost.</p></div>
+<div class="sectors reveal"><div class="sector"><span class="sector-mark">◈</span><b>Food & beverage</b><span>Production equipment</span></div><div class="sector"><span class="sector-mark">▥</span><b>Textiles</b><span>Motors & rotating assets</span></div><div class="sector"><span class="sector-mark">⬡</span><b>Plastics</b><span>Processing machinery</span></div><div class="sector"><span class="sector-mark">≈</span><b>Water & utilities</b><span>Pumps & stations</span></div></div>
+</div></section>
+<section class="cta-band"><div class="wrap cta-inner reveal"><div><div class="kicker">Start with a focused pilot</div><h2>Make your critical machines easier to understand.</h2><p>Explore a pilot around a small group of priority assets and the signals that matter to your team.</p></div><a class="btn btn-primary" href="#contact">Discuss a pilot <span>↗</span></a></div></section>
+<section class="section section-dark" id="contact"><div class="wrap contact-grid">
+<div class="contact-copy reveal"><div class="kicker">Contact</div><h2>Let's talk about<br>your equipment.</h2><p>Tell us about your operating environment and the machines you want to monitor. We can use that context to shape a relevant pilot discussion.</p></div>
+<form class="contact-form reveal" id="contactForm"><div class="field"><label for="name">Name</label><input id="name" name="name" required placeholder="Your name"></div><div class="field"><label for="company">Company</label><input id="company" name="company" placeholder="Company name"></div><div class="field"><label for="email">Work email</label><input id="email" name="email" type="email" required placeholder="name@company.com"></div><div class="field"><label for="equipment">Equipment type</label><input id="equipment" name="equipment" placeholder="e.g. motors, pumps"></div><div class="field full"><label for="message">What would you like to monitor?</label><textarea id="message" name="message" placeholder="Share a little about your equipment and maintenance challenge."></textarea></div><button class="btn btn-primary" type="submit">Prepare enquiry <span>↗</span></button><div class="form-note">Prototype contact form — connect an email or CRM endpoint before publishing.</div><div class="form-status" id="formStatus" aria-live="polite"></div></form>
+</div></section>
+</main>
+<footer><div class="wrap footer-inner"><span>© <span id="year"></span> MachineGuard AI. Industrial equipment intelligence.</span><div class="footer-links"><a href="#platform">Platform</a><a href="#industries">Industries</a><a href="#contact">Contact</a></div></div></footer>
+<script>
+const menuBtn=document.getElementById('menuBtn'),navLinks=document.getElementById('navLinks');
+menuBtn.addEventListener('click',()=>navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
+document.getElementById('year').textContent=new Date().getFullYear();
+const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+document.getElementById('contactForm').addEventListener('submit',e=>{e.preventDefault();const f=e.currentTarget;if(!f.reportValidity())return;document.getElementById('formStatus').textContent='The form is ready. Connect a backend or CRM endpoint to receive enquiries.';});
+</script>
+</body></html>
