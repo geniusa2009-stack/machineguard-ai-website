@@ -91,7 +91,7 @@
   }
   function renderDashboard() {
     const d=scenarios[scenario], m=metrics[metric], warning=scenario==='anomaly';
-    setPressed('[data-scenario]','scenario',scenario);
+    setPressed('button[data-scenario]','scenario',scenario);
     setPressed('[data-chart]','chart',metric);
     const status=$('conditionState');
     status.classList.toggle('warning',warning);
@@ -106,10 +106,10 @@
     ['condition','vibration','temperature'].forEach((name,i)=>$(name+'Trend').textContent=d.trends[i]);
     $('plotTitle').textContent=m.title;
     $('chartAxis').replaceChildren(...m.ticks.map(t=>Object.assign(document.createElement('span'),{textContent:t})));
-    const points=d[metric].map((v,i)=>[5+(i/(d[metric].length-1))*790, 1+(m.max-v)/(m.max-m.min)*200]);
+    const points=d[metric].map((v,i)=>[5+(i/(d[metric].length-1))*785, 1+(m.max-v)/(m.max-m.min)*200]);
     const line=points.map((p,i)=>(i?'L':'M')+p[0].toFixed(2)+' '+p[1].toFixed(2)).join(' ');
     $('plotLine').setAttribute('d',line);
-    $('plotFill').setAttribute('d',line+' L795 201 L5 201Z');
+    $('plotFill').setAttribute('d',line+' L790 201 L5 201Z');
     const color=warning?'#ffc273':'#39d6ee';
     $('plotLine').style.stroke=color;
     $('plotGradient').setAttribute('stop-color',color);
@@ -119,7 +119,7 @@
     $('insightText').textContent=d.insights[metric];
     $('dashboard').dataset.scenario=scenario;
   }
-  document.querySelectorAll('[data-scenario]').forEach(b=>b.addEventListener('click',()=>{scenario=b.dataset.scenario;renderDashboard();}));
+  document.querySelectorAll('button[data-scenario]').forEach(b=>b.addEventListener('click',()=>{scenario=b.dataset.scenario;renderDashboard();}));
   document.querySelectorAll('[data-chart]').forEach(b=>b.addEventListener('click',()=>{metric=b.dataset.chart;renderDashboard();}));
   renderDashboard();
   const sensorData={
