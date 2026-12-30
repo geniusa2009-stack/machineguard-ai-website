@@ -21,7 +21,18 @@
   }
   $('year').textContent = String(new Date().getFullYear());
   const nav = $('siteNav'), menu = $('menuBtn'), links = $('navLinks');
-  const onScroll = () => nav.classList.toggle('scrolled', scrollY > 12);
+  const navSections=[...document.querySelectorAll('main section[id]')];
+  let pendingScroll=false;
+  const syncNav=()=>{
+    pendingScroll=false;
+    nav.classList.toggle('scrolled',scrollY>12);
+    const current=[...navSections].reverse().find(section=>section.getBoundingClientRect().top<=Math.min(220,innerHeight*.28));
+    links.querySelectorAll('a').forEach(a=>{
+      if(current && a.getAttribute('href')==='#'+current.id)a.setAttribute('aria-current','true');
+      else a.removeAttribute('aria-current');
+    });
+  };
+  const onScroll=()=>{if(!pendingScroll){pendingScroll=true;requestAnimationFrame(syncNav);}};
   onScroll();
   addEventListener('scroll', onScroll, {passive:true});
   function closeMenu() {
@@ -44,13 +55,7 @@
     }, {threshold:.08});
     document.querySelectorAll('.reveal').forEach(el => reveal.observe(el));
     document.documentElement.classList.add('js');
-    const current = new IntersectionObserver(entries => {
-      for(const en of entries) if(en.isIntersecting) links.querySelectorAll('a').forEach(a => {
-        if(a.getAttribute('href') === '#' + en.target.id) a.setAttribute('aria-current','true');
-        else a.removeAttribute('aria-current');
-      });
-    },{rootMargin:'-22% 0px -58% 0px',threshold:0});
-    document.querySelectorAll('main section[id]').forEach(el => current.observe(el));
+
   }
   // A fixed, deterministic waveform; this is deliberately not a live feed.
   const wave = Array.from({length:411}, (_, i) => {
@@ -132,16 +137,31 @@
     dispatchEvent(new CustomEvent('mg-sensor',{detail:{sensor:key}}));
   }
   document.querySelectorAll('[data-sensor]').forEach(b=>b.addEventListener('click',()=>selectSensor(b.dataset.sensor)));
-  // The photo is the default visual; 3D loads only when the visitor nears the twin.
+  // Keep photo-based sensor markers attached to the actual image under object-fit: cover.
+  const twinStage=$('twinStage'),hotspots=twinStage.querySelector('.photo-hotspots');
+  function placeHotspots(){
+    const w=twinStage.clientWidth,h=twinStage.clientHeight,aspect=1500/844;
+    const photoW=matchMedia("(max-width:520px)").matches?Math.min(w,h*aspect):Math.max(w,h*aspect), photoH=photoW/aspect;
+    hotspots.style.width=photoW+'px';hotspots.style.height=photoH+'px';
+  }
+  placeHotspots();
+  if('ResizeObserver' in window)new ResizeObserver(placeHotspots).observe(twinStage);
+  document.querySelectorAll('[data-equipment]').forEach(a=>a.addEventListener('click',()=>{
+    if(!$('equipment').value.trim())$('equipment').value=a.dataset.equipment;
+  }));
+  // The interactive photo is the default visual; request a 3D context only near the twin.
   let started=false;
   async function loadTwin() {
     if(started)return;started=true;
     try {
+      const canvas=$('explorerMachine');
+      const context=canvas.getContext('webgl2',{alpha:true,antialias:true,powerPreference:'low-power'});
+      if(!context)throw new Error('WebGL2 unavailable');
       const {createTwin}=await import('./machine.js');
-      await createTwin($('explorerMachine'),{reduced,activeSensor});
+      await createTwin(canvas,{reduced,activeSensor,context});
     } catch {
       $('twinMode').textContent='MACHINE VISUAL / SIMULATED ASSET';
-      $('twinHint').textContent='Select a sensor to explore the illustration';
+      $('twinHint').textContent='Select a numbered point on the illustration';
     }
   }
   if('IntersectionObserver' in window) {

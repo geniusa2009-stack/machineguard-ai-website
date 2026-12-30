@@ -1,7 +1,7 @@
 import * as THREE from './three.module.min.js';
-export async function createTwin(canvas,{reduced=false,activeSensor='bearing'}={}){
+export async function createTwin(canvas,{reduced=false,activeSensor='bearing',context}={}){
   const stage=canvas.parentElement;
-  const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'low-power'});
+  const renderer=new THREE.WebGLRenderer({canvas,context,alpha:true,antialias:true,powerPreference:'low-power'});
   renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
   renderer.setClearColor(0x000000,0);
   renderer.outputColorSpace=THREE.SRGBColorSpace;
@@ -146,5 +146,5 @@ export async function createTwin(canvas,{reduced=false,activeSensor='bearing'}={
   const io=new IntersectionObserver(entries=>{visible=entries.some(e=>e.isIntersecting);setLoop();});
   io.observe(stage);
   document.addEventListener('visibilitychange',setLoop);
-  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();failed=true;setLoop();ro.disconnect();io.disconnect();stage.classList.remove('ready');controls.remove();document.getElementById('twinMode').textContent='MACHINE VISUAL / SIMULATED ASSET';document.getElementById('twinHint').textContent='Select a sensor to explore the illustration';});
+  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();failed=true;setLoop();ro.disconnect();io.disconnect();stage.classList.remove('ready');controls.remove();document.getElementById('twinMode').textContent='MACHINE VISUAL / SIMULATED ASSET';document.getElementById('twinHint').textContent='Select a numbered point on the illustration';});
 }
