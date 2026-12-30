@@ -51,7 +51,8 @@
     if(anchor>=starts.at(-1))p=3;
     // Hold each editorial view until the visitor approaches the next chapter.
     progress=p;
-    const current=clamp(Math.floor(p+.5),0,3);
+    const chapter=Math.floor(p), t=p-chapter, eased=chapter+smooth(clamp((t-.55)/.45,0,1));
+    const current=clamp(Math.floor(eased+.5),0,3);
     if(stage!==current) {
       stage=current;
       const [title,caption,detail]=stages[stage];
@@ -61,13 +62,13 @@
       visual.dataset.stage=String(stage);
     }
     // Each chapter owns a complete shot; the final 30% of its distance brings in the next.
-    const chapter=Math.floor(p), t=p-chapter, eased=chapter+smooth(clamp((t-.55)/.45,0,1));
     visual.dataset.progress=p.toFixed(3);
     showFrames(eased);
     if(liveOn && live)live.setProgress(reduced.matches?Math.round(eased):eased);
     let active='#intelligence';
     for(const id of ['platform','industries','contact']) if($(id).getBoundingClientRect().top<=header.offsetHeight+95)active='#'+id;
-    nav.querySelectorAll('a').forEach(a=>{if(a.getAttribute('href')===active)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});
+    if(document.documentElement.scrollHeight-scroll-innerHeight<80)active='#contact';
+    header.querySelectorAll('.site-links a, .nav-contact').forEach(a=>{if(a.getAttribute('href')===active)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});
   }
   function schedule(){if(!pending){pending=true;requestAnimationFrame(update);}}
   addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule,{passive:true});
