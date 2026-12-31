@@ -1,71 +1,122 @@
 import * as THREE from 'three';
 import { GLTFLoader } from './GLTFLoader.js';
 
-// Coordinates and framing come from the authored Blender studio camera.
-// Blender (x,y,z) becomes glTF Y-up (x,z,-y).
+// One original Blender assembly, one perspective camera, one reversible narrative.
+// Blender coordinates -> glTF Y-up. Animation time is sampled, never integrated.
 const vec = v => new THREE.Vector3(v[0],v[2],-v[1]);
-const poses = [
-  {camera:[4.8,-10.5,6.3],target:[0,0,1.25],scale:7.6,frame:1},
-  {camera:[1.9,-10.5,5.9],target:[-.52,0,1.50],scale:6.1,frame:36},
-  {camera:[2,-12.5,6.1],target:[.70,0,1.33],scale:9.1,frame:66},
-  {camera:[1.4,-14,6.1],target:[1.35,0,1.3],scale:10.95,frame:96},
-  {camera:[5.5,-10,5.5],target:[0,0,1.30],scale:7.5,frame:132}
+const shots = [
+  {angle:25, elevation:17, distance:10.3, target:[0,0,1.20], frame:1, tilt:-.045, wire:0},
+  {angle:-39,elevation:28,distance:10.1,target:[0,0,1.35],frame:1,tilt:.09,wire:0},
+  {angle:18,elevation:18,distance:10.3,target:[-.25,0,1.62],frame:36,tilt:0,wire:0},
+  {angle:-9,elevation:12,distance:14.9,target:[1.3,0,1.3],frame:96,tilt:.035,wire:0},
+  {angle:28,elevation:14,distance:5.0,target:[1.43,0,1.46],frame:96,tilt:0,wire:0},
+  {angle:-20,elevation:20,distance:12,target:[.6,0,1.5],frame:66,tilt:0,wire:1},
+  {angle:5,elevation:26,distance:9.3,target:[.1,0,1.5],frame:36,tilt:0,wire:.7},
+  {angle:42,elevation:19,distance:10.3,target:[0,0,1.3],frame:132,tilt:-.03,wire:.12},
+  {angle:-34,elevation:15,distance:11.2,target:[0,0,1.15],frame:132,tilt:.02,wire:0},
+  {angle:25,elevation:17,distance:10.3,target:[0,0,1.20],frame:132,tilt:-.035,wire:0}
 ];
 const sensorPoints={bearing:[-1.53,-.25,1.95],motor:[.15,-.18,2.36],thermal:[1.85,-.23,2.37]};
-export async function createModel(canvas,context,onLost) {
+const clamp=THREE.MathUtils.clamp;
+const radians=THREE.MathUtils.degToRad;
+function interpolate(p){
+  const idx=Math.min(shots.length-2,Math.floor(clamp(p,0,shots.length-1)));
+  const t=clamp(p-idx,0,1), k=t*t*(3-2*t),a=shots[idx],b=shots[idx+1];
+  const mix=key=>THREE.MathUtils.lerp(a[key],b[key],k);
+  return {angle:mix('angle'),elevation:mix('elevation'),distance:mix('distance'),frame:mix('frame'),tilt:mix('tilt'),wire:mix('wire'),target:vec(a.target).lerp(vec(b.target),k)};
+}
+export {interpolate,shots};
+export async function createModel(canvas,context,onLost){
   const renderer=new THREE.WebGLRenderer({canvas,context,alpha:true,antialias:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.7));
-  renderer.setClearColor(0x000000,0);
-  renderer.outputColorSpace=THREE.SRGBColorSpace;
-  renderer.toneMapping=THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure=1.05;
-  const scene=new THREE.Scene();
-  const studio=new THREE.Scene();studio.background=new THREE.Color(0xb7c1c5);
-  const lightPanel=(color,intensity,size,position)=>{
-    const p=new THREE.Mesh(new THREE.PlaneGeometry(...size),new THREE.MeshBasicMaterial({color:new THREE.Color(color).multiplyScalar(intensity),side:THREE.DoubleSide}));
-    p.position.set(...position);p.lookAt(0,1,0);studio.add(p);
-  };
-  lightPanel(0xffffff,4.0,[8,5],[-4,5,3]);lightPanel(0xd2edff,2.1,[7,4],[4,4,4]);lightPanel(0xffffff,3.2,[5,5],[0,5,-5]);
+  const mobile=matchMedia('(max-width:899px)').matches;
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?1.15:1.5));
+  renderer.setClearColor(0x000000,0);renderer.outputColorSpace=THREE.SRGBColorSpace;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
+  const scene=new THREE.Scene(),studio=new THREE.Scene();
+  studio.background=new THREE.Color(0x718a9c);
+  function lightPanel(color,intensity,size,position){
+    const panel=new THREE.Mesh(new THREE.PlaneGeometry(...size),new THREE.MeshBasicMaterial({color:new THREE.Color(color).multiplyScalar(intensity),side:THREE.DoubleSide}));
+    panel.position.set(...position);panel.lookAt(0,1,0);studio.add(panel);
+  }
+  lightPanel(0xe4f4ff,4.8,[8,4],[-5,6,5]);lightPanel(0x8bcedf,1.8,[5,7],[5,3,-6]);lightPanel(0xffffff,3.6,[4,6],[0,6,0]);
   const pmrem=new THREE.PMREMGenerator(renderer);
-  scene.environment=pmrem.fromScene(studio,0.15).texture;scene.environmentIntensity=0.85;
-  pmrem.dispose();
-  studio.traverse(o=>{o.geometry?.dispose();o.material?.dispose();});
-  scene.add(new THREE.HemisphereLight(0xf2f9ff,0x6c7f82,1.15));
-  const key=new THREE.DirectionalLight(0xfff3df,2.2);key.position.set(-5,8,6);scene.add(key);
-  const fill=new THREE.DirectionalLight(0xc4eaff,1.35);fill.position.set(4,5,-5);scene.add(fill);
+  const env=pmrem.fromScene(studio,.15);scene.environment=env.texture;scene.environmentIntensity=1.05;
+  pmrem.dispose();studio.traverse(o=>{o.geometry?.dispose();o.material?.dispose();});
+  scene.add(new THREE.HemisphereLight(0xd4edff,0x596c77,1.1));
+  const key=new THREE.DirectionalLight(0xfff5e4,2.85);key.position.set(-5,7,6);scene.add(key);
+  const rim=new THREE.DirectionalLight(0xa3eaff,2.4);rim.position.set(4,3,-5);scene.add(rim);
+  const fill=new THREE.DirectionalLight(0xcddded,.85);fill.position.set(3,2,5);scene.add(fill);
   const gltf=await new GLTFLoader().loadAsync(new URL('./machine/machine.glb',import.meta.url).href);
-  scene.add(gltf.scene);
+  const floatRoot=new THREE.Group();scene.add(floatRoot);floatRoot.add(gltf.scene);
   const mixer=new THREE.AnimationMixer(gltf.scene);
   const actions=gltf.animations.map(clip=>mixer.clipAction(clip).play());
-  const camera=new THREE.OrthographicCamera(-4,4,3,-3,0.1,100);
-  const ring=new THREE.Mesh(new THREE.TorusGeometry(.13,.013,8,40),new THREE.MeshBasicMaterial({color:0x00a6c7,depthTest:false,transparent:true,opacity:.93}));
-  ring.renderOrder=20;scene.add(ring);
-  let p=0,sensor='bearing',yaw=0,drag=null,scale=7.6;
-  const target=new THREE.Vector3(),pos=new THREE.Vector3();
-  function draw() {
-    if(canvas.hidden||renderer.getContext().isContextLost())return;
-    const fp=p<=1?p:p<=2?1+2*(p-1):3+(p-2);
-    const i=Math.min(3,Math.floor(fp)),t=Math.min(1,fp-i),a=poses[i],b=poses[i+1];
-    const lerp=(x,y)=>x+(y-x)*t;
-    target.copy(vec(a.target)).lerp(vec(b.target),t);
-    pos.copy(vec(a.camera)).lerp(vec(b.camera),t);
-    if(yaw){pos.sub(target).applyAxisAngle(new THREE.Vector3(0,1,0),yaw).add(target);}
-    camera.position.copy(pos);camera.lookAt(target);
-    scale=lerp(a.scale,b.scale);
+  const camera=new THREE.PerspectiveCamera(35,1,.08,130);
+  const originals=new Map(),wireMeshes=[];
+  const wireMaterial=new THREE.MeshBasicMaterial({color:0x46d7f2,wireframe:true,transparent:true,opacity:0,depthWrite:false});
+  // Separate original materials from their digital representation; never alter exported assets.
+  const candidates=[];
+  gltf.scene.traverse(obj=>{
+    if(!obj.isMesh)return;
+    const arr=Array.isArray(obj.material)?obj.material:[obj.material];
+    for(const mat of arr)if(mat?.color&&!originals.has(mat))originals.set(mat,{color:mat.color.clone(),rough:mat.roughness,metal:mat.metalness,emissive:mat.emissive?.clone(),emissiveIntensity:mat.emissiveIntensity});
+    if(/stator|volute|rotor|bearing flange|motor shaft|coupling hub|end bell|impeller/i.test(obj.name))candidates.push(obj);
+  });
+  for(const mesh of candidates.slice(0,22)){
+    const wire=new THREE.Mesh(mesh.geometry,wireMaterial);wire.scale.setScalar(1.002);wire.visible=false;wire.renderOrder=3;mesh.add(wire);wireMeshes.push(wire);
+  }
+  const ringMat=new THREE.MeshBasicMaterial({color:0x70e8fe,transparent:true,opacity:0,depthTest:false,depthWrite:false});
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(.125,.012,8,40),ringMat);ring.renderOrder=20;floatRoot.add(ring);
+  const pulses=Object.entries(sensorPoints).map(([id,point])=>{
+    const dot=new THREE.Mesh(new THREE.SphereGeometry(.038,12,8),new THREE.MeshBasicMaterial({color:0x7be8ff,transparent:true,opacity:0,depthTest:false}));dot.position.copy(vec(point));dot.renderOrder=21;floatRoot.add(dot);return{id,dot};
+  });
+  const tint=new THREE.Color(0x1584a6),heat=new THREE.Color(0xeab16c),emission=new THREE.Color(0x14748f);
+  let p=0,desired=0,yaw=0,sensor='bearing',drag=null,raf=0,last=0,lost=false;
+  function draw(){
+    if(lost||canvas.hidden||renderer.getContext().isContextLost())return;
+    const shot=interpolate(p), a=radians(shot.angle)+yaw, e=radians(shot.elevation);
     const aspect=Math.max(1,canvas.clientWidth)/Math.max(1,canvas.clientHeight);
-    camera.left=-scale/2;camera.right=scale/2;camera.top=scale/(2*aspect);camera.bottom=-scale/(2*aspect);camera.updateProjectionMatrix();
+    // Narrow screens use a wider framing distance rather than crop components.
+    const factor=Math.max(1,1.25/aspect);
+    const dist=shot.distance*factor;
+    const offset=new THREE.Vector3(Math.sin(a)*Math.cos(e)*dist, Math.sin(e)*dist, Math.cos(a)*Math.cos(e)*dist);
+    camera.position.copy(shot.target).add(offset);camera.lookAt(shot.target);
+    camera.aspect=aspect;camera.updateProjectionMatrix();
+    floatRoot.rotation.set(shot.tilt,0,shot.tilt*.65);floatRoot.position.y=.1*Math.sin(p*1.16);
     for(const action of actions){action.enabled=true;action.paused=false;}
-    mixer.setTime(Math.min(5.499,lerp(a.frame,b.frame)/24));
-    ring.visible=Math.abs(p-1)<.34;ring.position.copy(vec(sensorPoints[sensor]));ring.quaternion.copy(camera.quaternion);
+    mixer.setTime(clamp(shot.frame/24,.04167,5.499));
+    for(const [mat,base] of originals){
+      const sensorMat=/sensor/i.test(mat.name);
+      mat.color.copy(base.color).lerp(sensorMat?heat:tint,shot.wire*(sensorMat?.65:.36));
+      mat.roughness=THREE.MathUtils.lerp(base.rough??.45,.45,shot.wire);
+      if(mat.emissive){mat.emissive.copy(base.emissive||new THREE.Color(0));mat.emissive.lerp(emission,shot.wire*.57);mat.emissiveIntensity=THREE.MathUtils.lerp(base.emissiveIntensity??1,.47,shot.wire);}
+    }
+    wireMaterial.opacity=shot.wire*.21;for(const mesh of wireMeshes)mesh.visible=shot.wire>.025;
+    const sensing=Math.max(0,1-Math.abs(p-2)/.75),digital=shot.wire;
+    const signal=Math.max(sensing,digital*.75);
+    ring.visible=signal>.025;ringMat.opacity=signal*.95;ring.position.copy(vec(sensorPoints[sensor]));ring.quaternion.copy(camera.quaternion);
+    pulses.forEach(({id,dot})=>{dot.visible=signal>.025;dot.material.opacity=signal*(id===sensor?1:.55);dot.material.color.set(id==='thermal'&&digital>.5?0xf7bf75:0x72e6f9);});
     renderer.render(scene,camera);
+    canvas.dataset.drawCalls=String(renderer.info.render.calls);
+    canvas.dataset.sceneProgress=p.toFixed(3);
   }
-  function resize() {
-    if(!canvas.hidden){renderer.setSize(canvas.clientWidth,canvas.clientHeight,false);draw();}
+  function animate(now){
+    raf=0;if(lost||canvas.hidden||document.hidden)return;
+    const dt=Math.min(.06,(now-(last||now-16))/1000);last=now;
+    const delta=desired-p;p+=delta*(1-Math.exp(-dt*17));
+    if(Math.abs(delta)<.002)p=desired;
+    draw();if(Math.abs(desired-p)>.001)raf=requestAnimationFrame(animate);
   }
+  function schedule(){if(!raf&&!lost&&!canvas.hidden&&!document.hidden)raf=requestAnimationFrame(animate);}
+  function resize(){if(!canvas.hidden){renderer.setSize(Math.max(1,canvas.clientWidth),Math.max(1,canvas.clientHeight),false);draw();}}
   const ro=new ResizeObserver(resize);ro.observe(canvas.parentElement);
   canvas.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')return;drag=e.clientX;canvas.setPointerCapture(e.pointerId);});
-  canvas.addEventListener('pointermove',e=>{if(drag!==null){yaw=THREE.MathUtils.clamp(yaw+(e.clientX-drag)*.007,-.8,.8);drag=e.clientX;draw();}});
+  canvas.addEventListener('pointermove',e=>{if(drag!==null){yaw=clamp(yaw+(e.clientX-drag)*.006,-.65,.65);drag=e.clientX;draw();}});
   const end=()=>{drag=null;};canvas.addEventListener('pointerup',end);canvas.addEventListener('pointercancel',end);
-  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();ro.disconnect();onLost();});
-  return {setProgress(value){if(Math.abs(value-p)>.0001){p=value;draw();}},setSensor(value){sensor=value;draw();},resize};
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden){p=desired;draw();}});
+  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;ro.disconnect();cancelAnimationFrame(raf);onLost();});
+  return {
+    setProgress(value){desired=clamp(value,0,shots.length-1);schedule();},
+    setSensor(value){sensor=value;draw();},
+    resize,
+  };
 }

@@ -10,13 +10,19 @@
 <title>MachineGuard AI — Industrial equipment intelligence</title>
 <link rel="preload" as="image" href="assets/machine/assembled.webp" fetchpriority="high">
 <link rel="stylesheet" href="assets/editorial.css">
+<link rel="stylesheet" href="assets/spatial.css">
 <style>
 /* Opening identity animation */
-.intro-screen{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 40%,#173650 0%,#0a1d2e 48%,#06111d 100%);transition:opacity .85s ease,visibility .85s ease}
-.intro-screen:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.18;background-image:linear-gradient(rgba(117,174,203,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(117,174,203,.13) 1px,transparent 1px);background-size:38px 38px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
-.intro-screen.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
-.intro-content{position:relative;width:min(100%,780px);min-height:460px;display:grid;place-content:center;justify-items:center;gap:18px;text-align:center;border:1px solid rgba(154,190,211,.18);border-radius:24px;padding:50px 22px;background:linear-gradient(145deg,rgba(255,255,255,.045),transparent 42%),linear-gradient(180deg,rgba(5,17,29,.18),rgba(3,12,21,.48));box-shadow:0 30px 100px rgba(0,0,0,.38)}
-.intro-content:after{content:"";position:absolute;z-index:-1;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(0,184,217,.15),transparent 68%);filter:blur(12px);left:50%;top:43%;transform:translate(-50%,-50%)}
+.intro-screen{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:24px;isolation:isolate;background:transparent}
+.intro-screen:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.18;z-index:1;transition:opacity .85s ease;background-image:linear-gradient(rgba(117,174,203,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(117,174,203,.13) 1px,transparent 1px);background-size:38px 38px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
+.intro-backdrop{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,#173650 0%,#0a1d2e 48%,#06111d 100%);transition:opacity .9s ease;z-index:0}
+.intro-screen.is-leaving{pointer-events:none}
+.intro-screen.is-leaving .intro-backdrop,.intro-screen.is-leaving:before,.intro-screen.is-leaving .intro-content:after{opacity:0}
+.intro-screen.is-leaving .intro-rule,.intro-screen.is-leaving .intro-caption{opacity:0;transition:opacity .28s ease}
+.brand.intro-destination{visibility:hidden}
+.intro-logo,.intro-wordmark{transform-origin:0 0;transform-box:border-box}
+.intro-content{position:relative;z-index:2;width:min(100%,780px);min-height:460px;display:grid;place-content:center;justify-items:center;gap:18px;text-align:center;padding:50px 22px;background:none;border:0;box-shadow:none}
+.intro-content:after{content:"";position:absolute;z-index:-1;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(0,184,217,.15),transparent 68%);filter:blur(12px);transition:opacity .75s;left:50%;top:43%;transform:translate(-50%,-50%)}
 .intro-logo{width:min(48vw,280px);min-width:190px;overflow:visible;filter:drop-shadow(0 12px 24px rgba(0,0,0,.28))}
 .intro-wordmark{font-size:clamp(32px,6vw,62px);line-height:1;letter-spacing:-.065em;font-weight:760;color:#f2f7fb}
 .intro-wordmark span{color:#00b8d9}
@@ -32,8 +38,6 @@
 @keyframes introSignal{0%,12%{stroke-dashoffset:190;opacity:.35}58%,78%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:-190;opacity:.35}}
 @keyframes introCore{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
 @keyframes introGlint{0%,70%,100%{opacity:.15}82%{opacity:.9}}
-.intro-skip{position:absolute;right:18px;bottom:16px;border:1px solid rgba(143,190,214,.3);border-radius:999px;padding:9px 14px;background:rgba(7,22,35,.65);color:#dceaf2;font-size:11px;cursor:pointer}
-.intro-skip:hover{border-color:#00b8d9}
 @media(prefers-reduced-motion:reduce){.intro-screen{transition:none}.intro-screen .orbit,.intro-screen .signal,.intro-screen .core,.intro-screen .glint{animation:none!important}}
 
 
@@ -41,6 +45,7 @@
 </head>
 <body>
 <div class="intro-screen" id="introScreen" aria-label="MachineGuard AI opening animation">
+  <div class="intro-backdrop" aria-hidden="true"></div>
   <div class="intro-content">
     <svg class="intro-logo" viewBox="0 0 360 328" role="img" aria-label="MachineGuard AI animated symbol" xmlns="http://www.w3.org/2000/svg">
       <defs>
@@ -59,7 +64,6 @@
     <div class="intro-rule">PREDICTIVE MAINTENANCE</div>
     <div class="intro-caption">Industrial equipment intelligence</div>
   </div>
-  <button class="intro-skip" id="introSkip" type="button">Skip intro ↗</button>
 </div>
 
 <header class="site-header" id="siteNav"><div class="shell nav-inner">
@@ -140,62 +144,13 @@
 <a class="nav-contact" href="#contact">Discuss a pilot <span aria-hidden="true">↗</span></a>
 <button class="menu-toggle" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Open navigation"><span></span><span></span></button>
 </div></header>
-<main id="top">
-  <section class="story" aria-label="MachineGuard technology — an interactive engineering journey">
-    <div class="shell story-grid" id="storyGrid">
-      <div class="story-copy">
-        <article class="story-chapter first-chapter" id="intelligence" data-chapter="0">
-          <div class="chapter-content">
-            <div class="eyebrow"><span></span> Industrial equipment intelligence</div>
-            <h1>Read the machine.<br>Before failure.</h1>
-            <p class="hero-lead">MachineGuard AI turns vibration, temperature and equipment behaviour into clearer maintenance decisions.</p>
-            <div class="hero-actions"><a class="solid-button" href="#signals">Explore the technology <span aria-hidden="true">↓</span></a><a class="text-button" href="#contact">Discuss a pilot <span aria-hidden="true">↗</span></a></div>
-            <div class="hero-meta"><span>Condition monitoring</span><span>Predictive maintenance</span></div>
-          </div>
-          <a class="chapter-next" href="#signals"><span class="down-arrow">↓</span> Follow the signal</a>
-        </article>
-        <article class="story-chapter" id="signals" data-chapter="1">
-          <div class="chapter-content">
-            <div class="chapter-label"><span>01</span> MEASURE</div>
-            <h2>Start at the source.</h2>
-            <p>Different parts of a machine reveal different behaviour. Monitor critical points and understand the signals in their operating context.</p>
-            <div class="point-select" aria-label="Choose a sensing point">
-              <button type="button" data-sensor="bearing" aria-pressed="true"><span>01</span> Bearing vibration</button>
-              <button type="button" data-sensor="motor" aria-pressed="false"><span>02</span> Motor vibration</button>
-              <button type="button" data-sensor="thermal" aria-pressed="false"><span>03</span> Temperature</button>
-            </div>
-            <div class="sensor-readout" aria-live="polite"><div><small id="sensorParameter">Vibration RMS</small><strong id="sensorValue">2.4 <span>mm/s</span></strong></div><p id="sensorDescription">Observe changes in vibration around the bearing housing and rotating components.</p></div>
-            <p class="micro-note">Illustrative readings, not live sensor data.</p>
-          </div>
-          <a class="chapter-next" href="#machine"><span class="down-arrow">↓</span> Look beneath the surface</a>
-        </article>
-        <article class="story-chapter" id="machine" data-chapter="2">
-          <div class="chapter-content">
-            <div class="chapter-label"><span>02</span> UNDERSTAND</div>
-            <h2>Changes leave a trace.</h2>
-            <p>Build a reference for normal operation, then compare the evolving condition. A deviation is a reason to investigate — not a diagnosis by itself.</p>
-            <div class="signal-strip" aria-label="Illustrative vibration signal">
-              <div class="signal-strip-top"><small>VIBRATION / TIME DOMAIN</small><span>SIMULATION</span></div>
-              <svg viewBox="0 0 440 112" preserveAspectRatio="none" role="img" aria-label="Illustrative waveform with increased vibration variation"><path class="signal-grid" d="M0 28H440M0 56H440M0 84H440M110 0V112M220 0V112M330 0V112"/><path id="wavePath" d="M0 56H440" fill="none" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>
-              <div class="signal-strip-axis"><span>0 s</span><span>2 s</span><span>4 s</span></div>
-            </div>
-            <p class="engineering-note"><b>Equipment-specific context</b> matters more than isolated readings.</p>
-          </div>
-          <a class="chapter-next" href="#workflow"><span class="down-arrow">↓</span> From signal to action</a>
-        </article>
-        <article class="story-chapter" id="workflow" data-chapter="3">
-          <div class="chapter-content">
-            <div class="chapter-label"><span>03</span> ACT</div>
-            <h2>Make maintenance more deliberate.</h2>
-            <p>Combine readings, equipment history and anomaly indications into a useful view. Help your team decide what deserves attention.</p>
-            <ol class="workflow-list"><li><span>Capture</span><small>Collect relevant measurements.</small></li><li><span>Compare</span><small>Observe changes against a baseline.</small></li><li><span>Investigate</span><small>Review deviations with operating context.</small></li><li><span>Prioritize</span><small>Plan the next maintenance action.</small></li></ol>
-            <a class="solid-button" href="#platform">Try the monitoring demo <span aria-hidden="true">↓</span></a>
-          </div>
-        </article>
-      </div>
-      <figure class="story-visual" id="storyVisual" aria-label="Scroll-linked Blender engineering model of a motor and pump">
-        <div class="stage-top"><div><span class="stage-type">ENGINEERING ILLUSTRATION</span><strong id="stageTitle">Motor & pump assembly</strong></div><button type="button" id="modeToggle" class="mode-toggle" hidden aria-pressed="false">3D view <span aria-hidden="true">↗</span></button></div>
-        <div class="model-field"><div class="model-coordinate cross-tl" aria-hidden="true"></div><div class="model-coordinate cross-br" aria-hidden="true"></div><div class="render-deck" id="renderDeck">
+<main id="top" class="spatial-main">
+<section class="spatial-journey" id="spatialJourney" aria-label="MachineGuard AI technology journey">
+<div id="spatialStage" class="spatial-stage">
+<div class="scene-atmosphere" aria-hidden="true"></div>
+<figure class="story-visual" id="storyVisual" aria-label="Continuous three-dimensional engineering model of a motor and pump">
+        <div class="stage-top"><div><span class="stage-type">ENGINEERING MODEL</span><strong id="stageTitle">Motor & pump assembly</strong></div><button type="button" id="modeToggle" class="mode-toggle" hidden aria-pressed="false">Studio view</button></div>
+        <div class="model-field"><div class="render-deck" id="renderDeck">
           <img class="machine-render active" data-frame="0" src="assets/machine/assembled.webp" width="1120" height="840" alt="" fetchpriority="high">
           <img class="machine-render" data-frame="1" data-src="assets/machine/sense.webp" width="1120" height="840" alt="" fetchpriority="low">
           <img class="machine-render" data-frame="2" data-src="assets/machine/inspect.webp" width="1120" height="840" alt="" fetchpriority="low">
@@ -208,13 +163,45 @@
           </div>
           <canvas id="machineCanvas" aria-label="Interactive three-dimensional engineering model" hidden></canvas>
         </div></div>
-        <figcaption class="stage-caption"><div><span id="stageCaption">Illustrative equipment assembly • modeled in Blender</span><small id="stageDetail">ASSEMBLY / REFERENCE MG-042</small></div><div class="stage-progress"><span id="stageNumber">01</span><span>/ 04</span></div></figcaption>
-        <nav class="story-navigation" aria-label="Technology chapter" id="storyNav"><a href="#intelligence" data-step="0" aria-current="step">Overview</a><a href="#signals" data-step="1">Measure</a><a href="#machine" data-step="2">Understand</a><a href="#workflow" data-step="3">Act</a></nav>
-      </figure>
-    </div>
-  </section>
-  <div class="shell continuous">
-    <section class="workbench-section" id="platform">
+        <figcaption class="stage-caption"><div><span id="stageCaption">Illustrative equipment assembly • modeled in Blender</span><small id="stageDetail">ASSEMBLY / REFERENCE MG-042</small></div><div class="stage-progress"><span id="stageNumber">01</span><span>/ 10</span></div></figcaption>
+        
+      </figure><div class="spatial-panels" id="spatialPanels"><article class="story-chapter first-chapter" id="intelligence" data-chapter="0" data-anchor="intelligence">
+          <div class="chapter-content">
+            <div class="eyebrow"><span></span> Industrial equipment intelligence</div>
+            <h1>Read the machine.<br>Before failure.</h1>
+            <p class="hero-lead">MachineGuard AI turns vibration, temperature and equipment behaviour into clearer maintenance decisions.</p>
+            <div class="hero-actions"><a class="solid-button" href="#architecture">Explore the technology <span aria-hidden="true">↓</span></a><a class="text-button" href="#contact">Discuss a pilot <span aria-hidden="true">↗</span></a></div>
+            <div class="hero-meta"><span>Condition monitoring</span><span>Predictive maintenance</span></div>
+          </div>
+          
+        </article><article class="story-chapter" id="architecture" data-chapter="1" data-anchor="architecture"><div class="chapter-content"><div class="chapter-label">The machine</div><h2>Built to keep moving.</h2><p>A rotating assembly connects electrical power to mechanical work. Follow the motor, coupling and pump as a single system.</p><p class="engineering-note">Drag the machine to explore its orientation in 3D.</p></div></article><article class="story-chapter" id="signals" data-chapter="2" data-anchor="signals">
+          <div class="chapter-content">
+            <div class="chapter-label">MEASURE</div>
+            <h2>Start at the source.</h2>
+            <p>Different parts of a machine reveal different behaviour. Monitor critical points and understand the signals in their operating context.</p>
+            <div class="point-select" aria-label="Choose a sensing point">
+              <button type="button" data-sensor="bearing" aria-pressed="true"><span>01</span> Bearing vibration</button>
+              <button type="button" data-sensor="motor" aria-pressed="false"><span>02</span> Motor vibration</button>
+              <button type="button" data-sensor="thermal" aria-pressed="false"><span>03</span> Temperature</button>
+            </div>
+            <div class="sensor-readout" aria-live="polite"><div><small id="sensorParameter">Vibration RMS</small><strong id="sensorValue">2.4 <span>mm/s</span></strong></div><p id="sensorDescription">Observe changes in vibration around the bearing housing and rotating components.</p></div>
+            <p class="micro-note">Illustrative readings, not live sensor data.</p>
+          </div>
+          
+        </article><article class="story-chapter" id="assembly" data-chapter="3" data-anchor="assembly"><div class="chapter-content"><div class="chapter-label">Mechanical architecture</div><h2>Every component matters.</h2><p>Follow the assembly axis from the motor housing to the shaft, rotor and pump. When parts separate, the hidden relationships become visible.</p><div class="technical-list"><span>Cast housing</span><span>Rotor & shaft</span><span>Bearings & coupling</span><span>Pump casing</span></div></div></article><article class="story-chapter" id="machine" data-chapter="4" data-anchor="machine">
+          <div class="chapter-content">
+            <div class="chapter-label">UNDERSTAND</div>
+            <h2>Changes leave a trace.</h2>
+            <p>Build a reference for normal operation, then compare the evolving condition. A deviation is a reason to investigate — not a diagnosis by itself.</p>
+            <div class="signal-strip" aria-label="Illustrative vibration signal">
+              <div class="signal-strip-top"><small>VIBRATION / TIME DOMAIN</small><span>SIMULATION</span></div>
+              <svg viewBox="0 0 440 112" preserveAspectRatio="none" role="img" aria-label="Illustrative waveform with increased vibration variation"><path class="signal-grid" d="M0 28H440M0 56H440M0 84H440M110 0V112M220 0V112M330 0V112"/><path id="wavePath" d="M0 56H440" fill="none" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>
+              <div class="signal-strip-axis"><span>0 s</span><span>2 s</span><span>4 s</span></div>
+            </div>
+            <p class="engineering-note"><b>Equipment-specific context</b> matters more than isolated readings.</p>
+          </div>
+          
+        </article><article class="story-chapter" id="digital-twin" data-chapter="5" data-anchor="digital-twin"><div class="chapter-content"><div class="chapter-label">Signal intelligence</div><h2>The physical becomes measurable.</h2><p>A digital representation can connect equipment structure with vibration, temperature and context. Highlighted surfaces illustrate where changing signals can warrant investigation.</p><p class="micro-note">Concept visualization. Sensor values and highlighting are illustrative.</p></div></article><section class="workbench-section" id="platform" data-chapter="6" data-anchor="platform">
       <div class="section-intro"><div><span class="section-label">Monitoring platform</span><h2>The evidence, in one view.</h2></div><p>Explore a simulated equipment record. Change the operating scenario or signal to see how the observations and trend respond.</p></div>
       <div id="dashboard" class="workbench">
         <div class="workbench-top"><div><small>ASSET RECORD / MG-042</small><h3>Motor & pump</h3><span id="conditionState" class="condition-status"><i></i> Normal sample</span></div><div class="scenario-control"><small>SIMULATED OPERATING CONDITION</small><div class="scenario-switch" role="group" aria-label="Simulated operating condition"><button type="button" data-scenario="normal" aria-pressed="true">Normal</button><button type="button" data-scenario="anomaly" aria-pressed="false">Emerging anomaly</button></div></div></div>
@@ -223,18 +210,51 @@
           <div class="trace-chart"><div class="chart-axis" id="chartAxis"></div><svg viewBox="0 0 800 234" preserveAspectRatio="none" role="img" aria-label="Illustrative vibration trend" id="chartSvg"><defs><linearGradient id="plotFade" x1="0" x2="0" y1="0" y2="1"><stop id="plotGradient" stop-color="#0086a0" stop-opacity=".13"/><stop offset="1" stop-color="#0086a0" stop-opacity=".015"/></linearGradient></defs><path class="plot-grid" d="M0 1H800M0 59H800M0 117H800M0 175H800M0 233H800"/><path id="plotFill" fill="url(#plotFade)" d="M0 233H800Z"/><path id="plotLine" class="plot-line" d="M0 117H800"/><circle id="plotDot" r="4.5" cx="790" cy="117"/></svg></div><div class="chart-times"><span>00:00</span><span>04:00</span><span>08:00</span><span>12:00</span><span>16:00</span><span>20:00</span><span>24:00</span></div></div>
           <aside class="interpretation" aria-live="polite"><span class="section-label">Interpretation</span><h4 id="insightHeading">Stable operating context</h4><p id="insightText">The simulated trend remains within its expected range. Compare future changes against a consistent baseline.</p><div class="interpretation-bottom"><span class="small-indicator"></span> Demonstration data. No live equipment connection.</div></aside></div>
       </div>
-    </section>
-    <section class="applications" id="industries"><div class="section-intro"><div><span class="section-label">Industrial applications</span><h2>Built around critical assets.</h2></div><p>Start with equipment whose condition affects production continuity, service reliability or maintenance planning.</p></div><div class="application-list"><a href="#contact" data-equipment="Production line motors"><span>Food & beverage</span><small>Production lines and motors</small><span aria-hidden="true">↗</span></a><a href="#contact" data-equipment="Motors and spindles"><span>Textiles</span><small>Spindles and rotating equipment</small><span aria-hidden="true">↗</span></a><a href="#contact" data-equipment="Processing equipment"><span>Plastics</span><small>Processing machinery</small><span aria-hidden="true">↗</span></a><a href="#contact" data-equipment="Pumps and pumping stations"><span>Water & utilities</span><small>Pumps and essential assets</small><span aria-hidden="true">↗</span></a></div></section>
-    <section class="contact" id="contact"><div class="contact-copy"><span class="section-label">Pilot enquiries</span><h2>Start with the machines that matter.</h2><p>Tell us about your operating environment and maintenance challenge. Prepare a pilot enquiry to share with the MachineGuard AI team.</p></div><form id="contactForm" class="contact-form"><div class="form-grid"><div class="field"><label for="name">Name *</label><input id="name" name="name" required autocomplete="name" placeholder="Your name"></div><div class="field"><label for="company">Company</label><input id="company" name="company" autocomplete="organization" placeholder="Company name"></div><div class="field"><label for="email">Work email *</label><input id="email" name="email" type="email" required autocomplete="email" placeholder="name@company.com"></div><div class="field"><label for="equipment">Equipment type</label><input id="equipment" name="equipment" placeholder="Motors, pumps…"></div><div class="field full"><label for="message">Monitoring challenge</label><textarea id="message" name="message" rows="4" placeholder="Tell us what you want to monitor."></textarea></div></div><button type="submit" class="solid-button">Download enquiry <span aria-hidden="true">↓</span></button><p class="micro-note">Creates a local enquiry file. No message is sent or stored online.</p><div id="formStatus" role="status"></div></form></section>
-  </div>
+    </section><article class="story-chapter" id="workflow" data-chapter="7" data-anchor="workflow">
+          <div class="chapter-content">
+            <div class="chapter-label">ACT</div>
+            <h2>Make maintenance more deliberate.</h2>
+            <p>Combine readings, equipment history and anomaly indications into a useful view. Help your team decide what deserves attention.</p>
+            <ol class="workflow-list"><li><span>Capture</span><small>Collect relevant measurements.</small></li><li><span>Compare</span><small>Observe changes against a baseline.</small></li><li><span>Investigate</span><small>Review deviations with operating context.</small></li><li><span>Prioritize</span><small>Plan the next maintenance action.</small></li></ol>
+            <a class="solid-button" href="#platform">Try the monitoring demo <span aria-hidden="true">↓</span></a>
+          </div>
+        </article><section class="applications" id="industries" data-chapter="8" data-anchor="industries"><div class="section-intro"><div><span class="section-label">Industrial applications</span><h2>Built around critical assets.</h2></div><p>Start with equipment whose condition affects production continuity, service reliability or maintenance planning.</p></div><div class="application-list"><a href="#contact" data-equipment="Production line motors"><span>Food & beverage</span><small>Production lines and motors</small><span aria-hidden="true">↗</span></a><a href="#contact" data-equipment="Motors and spindles"><span>Textiles</span><small>Spindles and rotating equipment</small><span aria-hidden="true">↗</span></a><a href="#contact" data-equipment="Processing equipment"><span>Plastics</span><small>Processing machinery</small><span aria-hidden="true">↗</span></a><a href="#contact" data-equipment="Pumps and pumping stations"><span>Water & utilities</span><small>Pumps and essential assets</small><span aria-hidden="true">↗</span></a></div></section><section class="contact" id="contact" data-chapter="9" data-anchor="contact"><div class="contact-copy"><span class="section-label">Pilot enquiries</span><h2>Start with the machines that matter.</h2><p>Tell us about your operating environment and maintenance challenge. Prepare a pilot enquiry to share with the MachineGuard AI team.</p></div><form id="contactForm" class="contact-form"><div class="form-grid"><div class="field"><label for="name">Name *</label><input id="name" name="name" required autocomplete="name" placeholder="Your name"></div><div class="field"><label for="company">Company</label><input id="company" name="company" autocomplete="organization" placeholder="Company name"></div><div class="field"><label for="email">Work email *</label><input id="email" name="email" type="email" required autocomplete="email" placeholder="name@company.com"></div><div class="field"><label for="equipment">Equipment type</label><input id="equipment" name="equipment" placeholder="Motors, pumps…"></div><div class="field full"><label for="message">Monitoring challenge</label><textarea id="message" name="message" rows="4" placeholder="Tell us what you want to monitor."></textarea></div></div><button type="submit" class="solid-button">Download enquiry <span aria-hidden="true">↓</span></button><p class="micro-note">Creates a local enquiry file. No message is sent or stored online.</p><div id="formStatus" role="status"></div></form></section></div><nav class="spatial-navigation" id="storyNav" aria-label="Journey chapters"><div class="chapter-advance"><button id="prevScene" type="button" aria-label="Previous chapter">↑</button><button id="nextScene" type="button" aria-label="Next chapter">↓</button></div><div class="journey-track"><a href="#intelligence" data-step="0" aria-label="Overview"><span>Overview</span></a><a href="#architecture" data-step="1" aria-label="Machine"><span>Machine</span></a><a href="#signals" data-step="2" aria-label="Sensors"><span>Sensors</span></a><a href="#assembly" data-step="3" aria-label="Assembly"><span>Assembly</span></a><a href="#machine" data-step="4" aria-label="Inside"><span>Inside</span></a><a href="#digital-twin" data-step="5" aria-label="Digital twin"><span>Digital twin</span></a><a href="#platform" data-step="6" aria-label="Monitoring"><span>Monitoring</span></a><a href="#workflow" data-step="7" aria-label="Decisions"><span>Decisions</span></a><a href="#industries" data-step="8" aria-label="Industries"><span>Industries</span></a><a href="#contact" data-step="9" aria-label="Contact"><span>Contact</span></a></div><div class="journey-readout"><span id="journeyNumber">01 / 10</span><strong id="journeyLabel">Overview</strong></div></nav></div>
+<div id="timelineRail" class="timeline-rail" aria-hidden="true"></div>
+</section>
 </main>
 <footer><div class="shell footer-inner"><div><strong>MachineGuard AI</strong><span>Industrial equipment intelligence</span></div><nav aria-label="Footer navigation"><a href="#intelligence">Technology</a><a href="#platform">Monitoring demo</a><a href="#industries">Applications</a><a href="#contact">Contact</a></nav><small>© <span id="year"></span> MachineGuard AI.</small></div></footer>
-<noscript><style>.intro-screen{display:none!important}</style></noscript>
+<noscript><style>.intro-screen{display:none!important}body{overflow:visible!important}</style></noscript>
 <script>
-const introScreen=document.getElementById('introScreen');
-const finishIntro=()=>{if(!introScreen||introScreen.classList.contains('is-leaving'))return;introScreen.classList.add('is-leaving');setTimeout(()=>introScreen.remove(),950)};
-document.getElementById('introSkip').addEventListener('click',finishIntro);
-if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){finishIntro()}else{window.setTimeout(finishIntro,4200)}
+(() => {
+  const intro = document.getElementById('introScreen');
+  const brand = document.querySelector('.brand');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let finished = false;
+  function settle() {
+    if (finished) return;
+    finished = true;
+    intro.remove(); brand.classList.remove('intro-destination');
+    window.dispatchEvent(new Event('mg:intro-finished'));
+  }
+  function finish() {
+    if (finished || intro.classList.contains('is-leaving')) return;
+    if (reduced.matches || !Element.prototype.animate) { settle(); return; }
+    intro.classList.add('is-leaving');
+    brand.classList.add('intro-destination');
+    const pairs = [[intro.querySelector('.intro-logo'),brand.querySelector('.brand-symbol')],[intro.querySelector('.intro-wordmark'),brand.querySelector('.brand-name')]];
+    try {
+      for (const [from,to] of pairs) {
+        const a=from.getBoundingClientRect(), b=to.getBoundingClientRect();
+        const scale=b.width/a.width;
+        const sy=from.classList.contains('intro-logo')?scale:b.height/a.height;
+        from.animate([{transform:'translate3d(0,0,0) scale(1)'},{transform:`translate3d(${b.left-a.left}px,${b.top-a.top}px,0) scale(${scale},${sy})`}],{duration:1050,easing:'cubic-bezier(.22,.75,.19,1)',fill:'forwards'});
+      }
+      setTimeout(settle,1050);
+      addEventListener('resize',settle,{once:true});
+    } catch { settle(); }
+  }
+  if (reduced.matches) settle(); else setTimeout(finish,4200);
+})();
 </script>
 <script type="importmap">{"imports":{"three":"./assets/three.module.min.js"}}</script>
 <script src="assets/story.js" defer></script>
